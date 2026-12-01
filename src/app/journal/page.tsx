@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { journalDays } from "@/data/journal";
 import JournalHeader from "@/components/JournalHeader";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = {
   title: "The Journal | My Christmas Journal",
@@ -68,7 +69,7 @@ export default function JournalIndexPage() {
               key={entry.day}
             >
               <Image
-                src={`/images/journal/days/${entry.day}/hero.${heroExtensions[entry.day]}`}
+                src={sitePath(`/images/journal/days/${entry.day}/hero.${heroExtensions[entry.day]}`)}
                 alt=""
                 fill
                 sizes="(max-width: 560px) 44vw, (max-width: 850px) 30vw, (max-width: 1400px) 20vw, 260px"

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { journalDays } from "@/data/journal";
+import { sitePath } from "@/lib/site-path";
 
 const featuredDays = journalDays.slice(0, 5);
 const lockedDays = Array.from({ length: 20 }, (_, index) => index + 6);
@@ -119,9 +120,9 @@ export default function Home() {
           <a className="active" href="#top">
             Home
           </a>
-          <a href="/story">My Story</a>
-          <a href="/preface">Preface</a>
-          <a href="/journal">The Journal</a>
+          <a href={sitePath("/story")}>My Story</a>
+          <a href={sitePath("/preface")}>Preface</a>
+          <a href={sitePath("/journal")}>The Journal</a>
         </nav>
         <a className="header-note" href="#note">
           <MailIcon /> <span>Send a Private Note</span>
@@ -131,7 +132,7 @@ export default function Home() {
       <section className="hero" id="top">
         <Image
           className="hero-image"
-          src="/images/home/hero/Cozy Christmas Journal by the Fire.png"
+          src={sitePath("/images/home/hero/Cozy Christmas Journal by the Fire.png")}
           alt="A Christmas journal beside a warm fire"
           fill
           priority
@@ -156,7 +157,7 @@ export default function Home() {
             <a className="button button-primary" href="#journey">
               <BookIcon /> Begin the Journey
             </a>
-            <a className="button button-secondary" href="/preface">
+            <a className="button button-secondary" href={sitePath("/preface")}>
               <PlayIcon /> Watch Introduction
             </a>
           </div>
@@ -167,7 +168,7 @@ export default function Home() {
         <div className="invitation-inner">
           <div className="portrait-wrap">
             <Image
-              src="/images/home/my-story/face.png?v=2026-11-27"
+              src={sitePath("/images/home/my-story/face.png?v=2026-11-27")}
               alt="Randall Bayne"
               fill
               sizes="280px"
@@ -254,7 +255,7 @@ export default function Home() {
               key={entry.day}
             >
               <Image
-                src={`/images/journal/days/${entry.day}/hero.${heroExtensions[entry.day]}`}
+                src={sitePath(`/images/journal/days/${entry.day}/hero.${heroExtensions[entry.day]}`)}
                 alt=""
                 fill
                 sizes="(max-width: 560px) 44vw, (max-width: 850px) 30vw, (max-width: 1400px) 20vw, 260px"

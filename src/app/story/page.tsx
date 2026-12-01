@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { sitePath } from "@/lib/site-path";
 
 function Icon({ children }: { children: React.ReactNode }) {
   return (
@@ -69,7 +70,7 @@ export default function StoryPage() {
 
       <section className="story-hero">
         <Image
-          src="/images/home/hero/Cozy Christmas Journal by the Fire.png"
+          src={sitePath("/images/home/hero/Cozy Christmas Journal by the Fire.png")}
           alt="A warm Christmas scene with books and lantern light"
           fill
           priority
@@ -87,7 +88,7 @@ export default function StoryPage() {
         <section className="story-row story-row-first">
           <div className="story-photo portrait-story-photo">
             <Image
-              src="/images/home/my-story/face.png?v=2026-11-27"
+              src={sitePath("/images/home/my-story/face.png?v=2026-11-27")}
               alt="Randall Bayne"
               fill
               sizes="260px"
@@ -118,7 +119,7 @@ export default function StoryPage() {
           </div>
           <div className="polaroid story-polaroid first-polaroid">
             <Image
-              src="/images/home/hero/Cozy Christmas Journal by the Fire.png"
+              src={sitePath("/images/home/hero/Cozy Christmas Journal by the Fire.png")}
               alt="Randall's Christmas memories"
               fill
               sizes="290px"
@@ -130,7 +131,7 @@ export default function StoryPage() {
         <section className="story-row story-row-second">
           <div className="story-photo landscape-photo">
             <Image
-              src="/images/home/journey/ChatGPT Image Nov 19, 2026, 08_50_22 PM-5.png"
+              src={sitePath("/images/home/journey/ChatGPT Image Nov 19, 2026, 08_50_22 PM-5.png")}
               alt="A lantern glowing in a snowy landscape"
               fill
               sizes="330px"
@@ -181,7 +182,7 @@ export default function StoryPage() {
           </div>
           <div className="polaroid story-polaroid second-polaroid">
             <Image
-              src="/images/home/journey/ChatGPT Image Nov 19, 2026, 08_50_18 PM-2.png"
+              src={sitePath("/images/home/journey/ChatGPT Image Nov 19, 2026, 08_50_18 PM-2.png")}
               alt="A warm Christmas memory"
               fill
               sizes="330px"

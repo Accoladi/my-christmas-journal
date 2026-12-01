@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import JournalHeader from "@/components/JournalHeader";
+import { sitePath } from "@/lib/site-path";
 
 const reflection = [
   "I don't want another Christmas, God.",
@@ -100,8 +101,8 @@ export default function DayOnePage() {
 
   return <main className="journal-page">
     <JournalHeader />
-    <section className="journal-hero"><Image src="/images/journal/day-1/hero.jpeg" alt="A man praying on a mountain at sunrise" fill priority sizes="100vw" /><div className="journal-hero-shade" /><div className="journal-hero-copy"><h1>My Christmas Journal</h1><div className="journal-hero-rule">✦</div><p>Every Christmas has a story.</p></div></section>
-    <div className="day-ribbon"><Image src="/images/journal/day-1/title-ribbon.png" alt="December 1 — God, Are You Still There?" width={875} height={292} /></div>
+    <section className="journal-hero"><Image src={sitePath("/images/journal/day-1/hero.jpeg")} alt="A man praying on a mountain at sunrise" fill priority sizes="100vw" /><div className="journal-hero-shade" /><div className="journal-hero-copy"><h1>My Christmas Journal</h1><div className="journal-hero-rule">✦</div><p>Every Christmas has a story.</p></div></section>
+    <div className="day-ribbon"><Image src={sitePath("/images/journal/day-1/title-ribbon.png")} alt="December 1 — God, Are You Still There?" width={875} height={292} /></div>
     <div className="journal-layout">
       <article className="journal-article">
         <section className="journal-section scripture-section"><h3>The Scripture</h3><p className="scripture-ref">Psalm 13:1–2 · King James Version</p><blockquote>“How long wilt thou forget me, O LORD? Forever? How long wilt thou hide thy face from me?<br /><br />How long shall I take counsel in my soul, having sorrow in my heart daily? How long shall mine enemy be exalted over me?”</blockquote></section>

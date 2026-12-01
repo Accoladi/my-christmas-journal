@@ -1,13 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-
-function Icon({ children }: { children: React.ReactNode }) {
-  return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
+import { sitePath } from "@/lib/site-path";
 
 function TreeIcon() {
   return (
@@ -19,162 +12,83 @@ function TreeIcon() {
 
 function MailIcon() {
   return (
-    <Icon>
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
       <rect x="3" y="5" width="18" height="14" rx="2" />
       <path d="m4 7 8 6 8-6" />
-    </Icon>
+    </svg>
   );
 }
 
-function BookIcon() {
-  return (
-    <Icon>
-      <path d="M4 5.5c2.7-.8 5.1-.1 8 1.7v12.3c-2.9-1.8-5.3-2.5-8-1.7z" />
-      <path d="M20 5.5c-2.7-.8-5.1-.1-8 1.7v12.3c-2.9-1.8-5.3-2.5-8-1.7z" />
-    </Icon>
-  );
+function Divider() {
+  return <div className="preface-divider" aria-hidden="true"><span />✦<span /></div>;
 }
 
-function Ornament() {
+function Sprig({ className = "" }: { className?: string }) {
   return (
-    <div className="story-ornament" aria-hidden="true">
-      <span />✦<span />
-    </div>
+    <svg className={`preface-sprig ${className}`} viewBox="0 0 150 70" aria-hidden="true">
+      <path d="M4 56Q65 34 145 13M27 49 12 30m27 14L24 20m28 10L43 8m15 19L55 4m15 17L72 2m5 17 13-15m-1 13 21-11m-2 14 25-9m-89 33L29 62m27-13L43 67m30-21-5 23m24-29 5 21m15-28 15 16" />
+      <circle cx="26" cy="26" r="4" /><circle cx="33" cy="30" r="4" /><circle cx="39" cy="26" r="4" />
+    </svg>
   );
 }
 
 export default function PrefacePage() {
   return (
     <main className="preface-page">
-      <header className="site-header">
+      <header className="site-header preface-header">
         <Link className="brand" href="/" aria-label="My Christmas Journal home">
-          <span className="brand-tree" aria-hidden="true">
-            <TreeIcon />
-          </span>
+          <span className="brand-tree" aria-hidden="true"><TreeIcon /></span>
           <span>My Christmas Journal</span>
         </Link>
         <nav className="main-nav" aria-label="Main navigation">
-          <Link href="/">Home</Link>
-          <Link href="/story">My Story</Link>
-          <Link className="active" href="/preface">
-            Preface
-          </Link>
-          <Link href="/#journey">The Journal</Link>
+          <Link href="/">Home</Link><Link href="/story">My Story</Link>
+          <Link className="active" href="/preface">Preface</Link><Link href="/journal">The Journal</Link>
         </nav>
-        <Link className="header-note" href="/#note">
-          <MailIcon />
-          <span>Send a Private Note</span>
-        </Link>
+        <Link className="header-note" href="/#note"><MailIcon /><span>Send a Private Note</span></Link>
       </header>
 
       <section className="preface-hero">
-        <Image
-          src="/images/home/hero/Cozy Christmas Journal by the Fire.png"
-          alt="Christmas lights, books, and a lantern"
-          fill
-          priority
-          sizes="100vw"
-        />
+        <Image src={sitePath("/images/preface-banner.png")} alt="A candlelit lantern among snowy evergreens at sunset" fill priority sizes="100vw" />
         <div className="preface-hero-overlay" />
         <div className="preface-hero-content">
-          <h1>Preface</h1>
-          <Ornament />
-          <p>What If You Don’t Want Another Christmas?</p>
+          <div className="preface-hero-kicker"><span />Preface<span /></div>
+          <h1>What If You Don’t Want<br className="desktop-break" /> Another Christmas?</h1>
+          <Divider />
         </div>
       </section>
 
-      <div className="preface-content">
-        <section className="preface-opening">
-          <div className="preface-copy">
-            <p className="opening-line">
-              <span className="drop-cap">T</span>his journal is for anyone who has ever
-              wondered, <em>“What if I don’t want another Christmas?”</em>
-            </p>
-            <p>
-              Maybe you’re tired. Maybe you’re grieving. Maybe this season just feels
-              heavier than it used to. Or maybe, deep down, you still want to believe
-              there’s something more here — you’re just not sure where to find it.
-            </p>
-            <p>
-              I understand. Life can leave us with questions, setbacks, and seasons that
-              make it hard to feel the joy of Christmas. But I also believe that
-              Christmas still has the power to surprise us — to bring hope, healing, and
-              a fresh perspective, even when we’re not looking for it.
-            </p>
-          </div>
-          <div className="preface-pines" aria-hidden="true">
-            ♠︎
-          </div>
-        </section>
+      <article className="preface-letter">
+        <Image className="preface-winter-art" src={sitePath("/images/preface-winter.png")} alt="A snowy fence beside a warmly lit cottage" fill sizes="(max-width: 760px) 100vw, 36vw" />
+        <div className="preface-letter-copy">
+          <p className="preface-first"><span className="drop-cap">E</span>very Christmas has a story.</p>
+          <p>We remember the Christmases of our childhood, our first Christmas as a married couple, the first Christmas in a home of our own, and the wonder of experiencing Christmas through the eyes of our children.</p>
+          <p>Then come the Christmases when those children have grown and left home, when traditions begin to change, and eventually, if we’re blessed, the wonderful experience of seeing Christmas through the eyes of grandchildren.</p>
+          <p>And then there are the Christmases we never imagined having to face.</p>
 
-        <section className="preface-callout">
-          <span className="callout-branch" aria-hidden="true">
-            ╲╲
-          </span>
-          <p>
-            My Christmas Journal is a 25-day journey of reflection,
-            <br /> faith, and encouragement — one day at a time.
-          </p>
-        </section>
+          <Divider />
 
-        <section className="daily-section">
-          <div className="daily-copy">
-            <h2>Each day, you’ll find:</h2>
-            <div className="daily-item">
-              <span className="daily-icon">
-                <BookIcon />
-              </span>
-              <div>
-                <h3>A Reflection</h3>
-                <p>A short, honest thought for the season.</p>
-              </div>
-            </div>
-            <div className="daily-item">
-              <span className="daily-icon cross">✚</span>
-              <div>
-                <h3>A Scripture</h3>
-                <p>A reminder of God’s promises.</p>
-              </div>
-            </div>
-            <div className="daily-item">
-              <span className="daily-icon music">♫</span>
-              <div>
-                <h3>An Original Song</h3>
-                <p>A new song written to match the day’s message.</p>
-              </div>
-            </div>
+          <p>This journal is for those seasons — for the times when Christmas doesn’t feel easy, when joy feels distant, when questions are louder than answers, and when life simply doesn’t look the way we once hoped it would.</p>
+          <p>It’s also for the moments when, in the middle of all that, we still catch a glimpse of grace, a flicker of hope, or a reminder that God is still at work, even when we can’t see it.</p>
+          <p>I’m going to write a Christmas journal entry for every day of December — a reflection from my own journey, honestly and openly. Some days may be about the Christmases I remember. Other days, about the Christmas I’m still trying to understand. And perhaps, somewhere along the way, we’ll discover something about the Christmas we need right now.</p>
+          <p>Each day, a new reflection and an original song will be revealed, inviting you to take this journey one day at a time.</p>
+          <p>If you have the courage, join me.</p>
+          <p>And if something I write touches your heart, brings back a memory, or makes you want to share a little of your own story, there’s a place here to send me a personal note.</p>
+          <p>Not a public comment. Not something for the world to read. Just a conversation between you and me.</p>
+          <p>My prayer is that, wherever life finds you this Christmas, you’ll discover as much joy as your heart can hold. And when your heart is full, may that joy spill over into the lives of others.</p>
+          <p className="preface-merry">Merry Christmas.</p>
+          <div className="preface-signoff">
+            <p>With love, faith, and hope,</p>
+            <span className="signature">Randall Bayne</span>
+            <span className="signature-underline" />
           </div>
-          <div className="preface-polaroid">
-            <Image
-              src="/images/home/hero/Cozy Christmas Journal by the Fire.png"
-              alt="A journal, mug, and Christmas lights"
-              fill
-              sizes="370px"
-            />
+          <div className="preface-journey-wrap">
+            <Sprig className="sprig-left" />
+            <Link className="preface-journey-button" href="/journal"><em>Begin the 25-Day Journey</em><span aria-hidden="true">⟶</span></Link>
+            <Sprig className="sprig-right" />
           </div>
-        </section>
-
-        <section className="preface-closing">
-          <p>
-            You don’t have to be in a perfect place to begin. You just have to be
-            willing to take the next step — one day, one reflection, and one song at a
-            time.
-          </p>
-          <p>
-            My prayer is that, by the end of these 25 days, you’ll see Christmas a
-            little differently — with renewed hope, a lighter heart, and a deeper sense
-            of what this season is really about.
-          </p>
-        </section>
-
-        <section className="preface-ready">
-          <Ornament />
-          <h2>Ready to Begin?</h2>
-          <Link className="button button-primary" href="/#journey">
-            <BookIcon /> Start the 25-Day Journey <span aria-hidden="true">→</span>
-          </Link>
-        </section>
-      </div>
+        </div>
+        <div className="preface-snow-footer" aria-hidden="true" />
+      </article>
     </main>
   );
 }

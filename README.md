@@ -1,6 +1,6 @@
 # My Christmas Journal
 
-Local foundation for Randall Bayne's personal Christmas journal and storytelling website.
+Randall Bayne's personal Christmas journal and storytelling website.
 
 ## Stack
 
@@ -27,4 +27,10 @@ npm run lint
 npm run build
 ```
 
-The project is intentionally local-only. It has no configured GitHub remote, deployment configuration, database, CMS, authentication, or production content yet.
+## GitHub Pages deployment
+
+The site is published from the `master` branch by the **Deploy to GitHub Pages** workflow. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. After the workflow completes, the project site is available at:
+
+https://accoladi.github.io/my-christmas-journal/
+
+The site uses a static export, so features that require a running Next.js server are not available on GitHub Pages.
