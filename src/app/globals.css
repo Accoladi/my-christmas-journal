@@ -1477,6 +1477,19 @@ a:focus-visible,
 .sprig-left { left: 0; transform: translateX(-72%) rotate(-5deg); }
 .sprig-right { right: 0; transform: translateX(72%) scaleX(-1) rotate(-5deg); }
 .preface-snow-footer { background: radial-gradient(ellipse at 8% 120%, #fff 0 35%, transparent 36%), radial-gradient(ellipse at 23% 135%, #fff 0 37%, transparent 38%), radial-gradient(ellipse at 75% 128%, #fff 0 34%, transparent 35%), radial-gradient(ellipse at 95% 125%, #fff 0 34%, transparent 35%); bottom: 0; height: 5rem; left: 0; opacity: .8; pointer-events: none; position: absolute; right: 0; }
+@media (min-width: 1000px) {
+  .preface-letter { padding-inline: clamp(2rem, 5vw, 5rem); }
+  .preface-letter-copy { margin-inline: auto; max-width: 44rem; width: 100%; }
+  .preface-winter-art {
+    mask-image: radial-gradient(ellipse 75% 78% at 68% 48%, #000 48%, rgb(0 0 0 / 88%) 63%, transparent 100%);
+    opacity: .82;
+  }
+  .preface-letter::after {
+    background: linear-gradient(90deg, #fbf3e7 0%, rgb(251 243 231 / 96%) 45%, rgb(251 243 231 / 70%) 67%, transparent 100%),
+      linear-gradient(180deg, #fbf3e7 0%, transparent 12%, transparent 88%, #fbf3e7 100%);
+    inset: 0;
+  }
+}
 @media (max-width: 760px) {
   .preface-header { flex-wrap: wrap; height: auto; min-height: 3.5rem; padding-block: .35rem; }
   .preface-header .main-nav { margin: 0 auto; order: 3; width: 100%; justify-content: center; }

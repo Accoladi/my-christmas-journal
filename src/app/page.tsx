@@ -157,9 +157,6 @@ export default function Home() {
             <a className="button button-primary" href="#journey">
               <BookIcon /> Begin the Journey
             </a>
-            <a className="button button-secondary" href={sitePath("/preface")}>
-              <PlayIcon /> Watch Introduction
-            </a>
           </div>
         </div>
       </section>

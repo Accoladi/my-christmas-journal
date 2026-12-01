@@ -11,8 +11,6 @@ const nextConfig: NextConfig = {
       { pathname: "/images/home/my-story/face.png", search: "?v=2026-11-27" },
     ],
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   experimental: {
     cpus: 1,
   },
