@@ -19,15 +19,6 @@ function TreeIcon() {
   );
 }
 
-function MailIcon() {
-  return (
-    <Icon>
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m4 7 8 6 8-6" />
-    </Icon>
-  );
-}
-
 function BookIcon() {
   return (
     <Icon>
@@ -75,7 +66,9 @@ export default function StoryPage() {
           <Link href="/preface">Preface</Link>
           <Link href="/#journey">The Journal</Link>
         </nav>
+        {/* Temporarily hidden at the author's request.
         <Link className="header-note" href="/#note"><MailIcon /><span>Send a Private Note</span></Link>
+        */}
       </header>
 
       <section className="story-hero">

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import JournalHeader from "@/components/JournalHeader";
 import { dayReflections } from "@/data/reflections";
 import { reflectionHeadings } from "@/data/reflection-headings";
@@ -22,8 +22,7 @@ const lyrics = [
   ["[Ending]", "Last Christmas, I believed in You,\nAnd trusted all Your words were true.\nBut after everything this year,\nI'm not so sure that You can hear.\n\nI don't know what to do or say,\nOr if I'll ever learn to pray.\nAnd though my faith has all but died,\nThere's still one question left inside.\n\nGod... Can You hear me from here?"],
 ];
 
-// Add the published recording URL here when the original audio is available.
-const songAudioSrc: string | null = null;
+const songAudioSrc = sitePath(`/images/journal/days/songs/${encodeURIComponent("Can You Hear Me from Here_.mp3")}`);
 
 function Icon({ name }: { name: "music" | "book" | "download" | "close" }) {
   const paths = {
@@ -62,16 +61,15 @@ export default function DayOnePage() {
 
   return <main className="journal-page">
     <JournalHeader />
-    <section className="journal-hero"><Image src={sitePath("/images/journal/day-1/hero.jpeg")} alt="A man praying on a mountain at sunrise" fill priority sizes="100vw" /><div className="journal-hero-shade" /><div className="journal-hero-copy"><h1>My Christmas Journal</h1><div className="journal-hero-rule">✦</div><p>Every Christmas has a story.</p></div></section>
+    <section className="journal-hero"><Image src={sitePath("/images/journal/day-1/hero.jpeg")} alt="A man praying on a mountain at sunrise" fill priority sizes="100vw" /><div className="journal-hero-shade" /></section>
     <div className="day-ribbon"><Image src={sitePath("/images/journal/day-1/title-ribbon.png")} alt="December 1 — God, Are You Still There?" width={875} height={292} /></div>
     {scripture && <section className="journal-section scripture-section primary-scripture" aria-labelledby="primary-scripture-title"><h2 id="primary-scripture-title">The Scripture</h2><p className="scripture-ref">{scripture.reference}</p>{scripture.passage?.map((text, i) => <p className="scripture-verse" key={i}>{text}</p>)}</section>}
     <div className="journal-layout">
       <article className="journal-article">
-        {reflection.map((text, i) => headings.has(text) ? <h2 className="journal-subheading" key={i}>{restoreJournalPunctuation(text)}</h2> : <p key={i}>{restoreJournalPunctuation(text)}</p>)}
-        <section className="resource-card song-card journal-song" aria-labelledby="song-invitation-title"><h3 id="song-invitation-title"><Icon name="music" /> Today&apos;s Song</h3><p className="song-invitation-title">Can You Hear Me from Here?</p><p className="song-invitation-copy">A song for the questions you may not know how to say aloud.</p><button ref={lyricsTriggerRef} className="song-open-button" type="button" onClick={() => setLyricsOpen(true)}><Icon name="music" /> Open song &amp; lyrics</button></section>
+        {reflection.map((text, i) => <Fragment key={i}>{text === "Before You Go" && <section className="resource-card song-card journal-song" aria-labelledby="song-invitation-title"><h3 id="song-invitation-title"><Icon name="music" /> Today&apos;s Song</h3><p className="song-invitation-title">Can You Hear Me from Here?</p><p className="song-invitation-copy">A song for the questions you may not know how to say aloud.</p><button ref={lyricsTriggerRef} className="song-open-button" type="button" onClick={() => setLyricsOpen(true)}><Icon name="music" /> Listen to the song</button></section>}{headings.has(text) ? <h2 className="journal-subheading">{restoreJournalPunctuation(text)}</h2> : <p>{restoreJournalPunctuation(text)}</p>}</Fragment>)}
       </article>
     </div>
     <footer className="journal-footer"><Link className="day-nav previous" href="/journal"><span>←</span> Journal</Link><div className="day-progress"><Icon name="book" /><strong>Day 1 of 25</strong><div aria-label="Day 1 selected" className="progress-dots">{Array.from({ length: 25 }, (_, i) => <span className={i === 0 ? "selected" : ""} key={i} />)}</div></div><Link className="day-nav next" href="/journal/day/2">Next Day: December 2 <span>→</span></Link></footer>
-    {lyricsOpen && <div className="lyrics-backdrop song-dialog-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setLyricsOpen(false); }}><section ref={lyricsModalRef} className="lyrics-modal song-dialog" role="dialog" aria-modal="true" aria-labelledby="lyrics-title"><button ref={lyricsCloseRef} className="lyrics-close song-dialog-close" onClick={() => setLyricsOpen(false)} aria-label="Close song and lyrics"><Icon name="close" /></button><section className="song-dialog-art" aria-label="Can You Hear Me from Here? album artwork"><Image src={sitePath("/images/journal/days/1/song_cover.png")} alt="Can You Hear Me from Here? — Randall Bayne, autumn mountain artwork" fill sizes="(max-width: 700px) 92vw, 42vw" priority /><div className="song-dialog-playback">{songAudioSrc ? <audio controls preload="metadata" src={songAudioSrc}>Your browser does not support audio playback.</audio> : <p className="song-recording-unavailable">The recording is not available yet.</p>}</div></section><section className="song-dialog-lyrics" aria-label="Complete song lyrics"><h2 id="lyrics-title">Can You Hear Me from Here?</h2>{lyrics.map(([heading, text], i) => <section key={`${heading}-${i}`}><h3>{heading}</h3><p>{text}</p></section>)}</section></section></div>}
+    {lyricsOpen && <div className="lyrics-backdrop song-dialog-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setLyricsOpen(false); }}><section ref={lyricsModalRef} className="lyrics-modal song-dialog" role="dialog" aria-modal="true" aria-labelledby="lyrics-title"><button ref={lyricsCloseRef} className="lyrics-close song-dialog-close" onClick={() => setLyricsOpen(false)} aria-label="Close song and lyrics"><Icon name="close" /></button><section className="song-dialog-art" aria-label="Can You Hear Me from Here? album artwork"><Image src={sitePath("/images/journal/days/1/song_cover.png")} alt="Can You Hear Me from Here? — Randall Bayne, autumn mountain artwork" fill sizes="(max-width: 700px) 92vw, 42vw" priority /><div className="song-dialog-playback"><audio controls preload="metadata" src={songAudioSrc} aria-label="Play Can You Hear Me from Here?">Your browser does not support audio playback.</audio></div></section><section className="song-dialog-lyrics" aria-label="Complete song lyrics"><h2 id="lyrics-title">Can You Hear Me from Here?</h2>{lyrics.map(([heading, text], i) => <section key={`${heading}-${i}`}><h3>{heading.replace(/[\[\]]/g, "")}</h3><p>{text}</p></section>)}</section></section></div>}
   </main>;
 }

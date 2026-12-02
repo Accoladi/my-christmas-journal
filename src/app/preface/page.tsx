@@ -11,15 +11,6 @@ function TreeIcon() {
   );
 }
 
-function MailIcon() {
-  return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m4 7 8 6 8-6" />
-    </svg>
-  );
-}
-
 function Divider() {
   return <div className="preface-divider" aria-hidden="true"><span />✦<span /></div>;
 }
@@ -45,7 +36,9 @@ export default function PrefacePage() {
           <Link href="/">Home</Link><Link href="/story">My Story</Link>
           <Link className="active" href="/preface">Preface</Link><Link href="/journal">The Journal</Link>
         </nav>
+        {/* Temporarily hidden at the author's request.
         <Link className="header-note" href="/#note"><MailIcon /><span>Send a Private Note</span></Link>
+        */}
       </header>
 
       <section className="preface-hero">

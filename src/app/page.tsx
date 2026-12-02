@@ -124,9 +124,11 @@ export default function Home() {
           <a href={sitePath("/preface")}>Preface</a>
           <a href={sitePath("/journal")}>The Journal</a>
         </nav>
+        {/* Temporarily hidden at the author's request.
         <a className="header-note" href="#note">
           <MailIcon /> <span>Send a Private Note</span>
         </a>
+        */}
       </header>
 
       <section className="hero" id="top">
@@ -187,7 +189,7 @@ export default function Home() {
               morning reflection. This year, I’m taking a different journey — a journal
               entry for every day of December, each paired with an original song.
             </p>
-            <a className="text-link" href="#story">
+            <a className="text-link" href={sitePath("/story")}>
               Read My Story <span aria-hidden="true">→</span>
             </a>
           </div>
