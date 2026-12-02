@@ -41,9 +41,15 @@ export default function PublishedDayPage({ entry }: { entry: JournalDay }) {
   const lyricsTriggerRef = useRef<HTMLButtonElement>(null);
   const lyricsCloseRef = useRef<HTMLButtonElement>(null);
   const lyricsModalRef = useRef<HTMLElement>(null);
+  const modalWasOpenRef = useRef(false);
   useEffect(() => { document.body.classList.toggle("modal-open", lyricsOpen); return () => document.body.classList.remove("modal-open"); }, [lyricsOpen]);
   useEffect(() => {
-    if (!lyricsOpen) { lyricsTriggerRef.current?.focus(); return; }
+    if (!lyricsOpen) {
+      if (modalWasOpenRef.current) lyricsTriggerRef.current?.focus();
+      modalWasOpenRef.current = false;
+      return;
+    }
+    modalWasOpenRef.current = true;
     lyricsCloseRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") { setLyricsOpen(false); return; }
@@ -62,7 +68,7 @@ export default function PublishedDayPage({ entry }: { entry: JournalDay }) {
   const heroSrc = entry.published ? asset(entry.day, "hero") : asset(1, "hero");
   const headings = new Set(reflectionHeadings[entry.day] ?? []);
   const scripture = primaryScriptures[entry.day];
-  const song = entry.song ? <section className="resource-card song-card journal-song"><h3><Icon name="music" /> Today&apos;s Song</h3><p className="song-invitation-title">{entry.song}</p><p className="song-invitation-copy">Listen to today&apos;s original song and follow along with the lyrics.</p><button ref={lyricsTriggerRef} className="song-open-button" type="button" onClick={() => setLyricsOpen(true)}><Icon name="music" /> Listen to the song</button></section> : null;
+  const song = entry.song ? <section className="resource-card song-card journal-song" aria-label={`Song: ${entry.song}`}><p className="song-invitation-title">{entry.song}</p>{entry.day > 5 && <p className="song-invitation-copy">Listen to today&apos;s original song and follow along with the lyrics.</p>}<button ref={lyricsTriggerRef} className="song-open-button" type="button" onClick={() => setLyricsOpen(true)}><Icon name="music" /> Listen to the song</button></section> : null;
   return <main className="journal-page">
     <JournalHeader />
     <section className="journal-hero"><Image src={heroSrc} alt="Christmas journal artwork" fill priority sizes="100vw" /><div className="journal-hero-shade" /></section>

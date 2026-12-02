@@ -137,7 +137,9 @@ export const journalDays: JournalDay[] = [
       "But here beside this manger bed,I think of something Grandma said.",
       "I thought that hope was having dreams come true,But maybe hope is knowing I have You.",
       "The star is gone.",
-      "The angel, too."
+      "The angel, too.",
+      "But in the manger...",
+      "There's still You."
     ],
     "published": true
   },
@@ -405,7 +407,22 @@ export const journalDays: JournalDay[] = [
       "What color is the truth?What shade is who you've been?What color holds the placesYou would rather not have seen?",
       "What color is forgiveness?What shade could mercy be?And if you painted yourself honestly�",
       "Who would you finally see?",
-      "[CODA]"
+      "[CODA]",
+      "Snow kept falling over Chicago.",
+      "Christmas filled the avenue.",
+      "Shonda Smith sat with her canvas,Still deciding what was true.",
+      "But that's Shonda's self-portrait.",
+      "There's another one to do.",
+      "Because Christmas has a way of turningEvery mirror back toward you.",
+      "Would you wear your finest clothing?Put your best jewelry on?Would you paint the perfect ChristmasAnd leave everything else gone?",
+      "Would you paint the life you're living?",
+      "Or the life you wish could be?",
+      "And if you painted yourself this Christmas—",
+      "Whose eyes would you use to see?",
+      "One blank canvas.",
+      "One mirror.",
+      "One brush.",
+      "What color is the truth?"
     ],
     "published": true
   },
@@ -438,7 +455,9 @@ export const journalDays: JournalDay[] = [
       "[FINAL CHORUS]",
       "I've been running past the manger,With a thousand things to do.Making Christmas for everybody,When all I needed was You.",
       "I'm not running past the manger,Not another hurried night.I'll come just as I am, Lord,And rest here in Your light.",
-      "[OUTRO]"
+      "[OUTRO]",
+      "The gifts can wait till morning,The lights can wait till then.Tonight I'm at the manger, Lord,Learning how to rest again.",
+      "I'm not running anymore."
     ],
     "published": true
   },
@@ -475,7 +494,9 @@ export const journalDays: JournalDay[] = [
       "[FINAL CHORUS]",
       "Hold me through the fire,When the flames are rising higher.When the life I loved is gone,Be the strength to carry on.",
       "When the waters rise around me,Let Your loving arms surround me.I don't need to see the end,Just hold me close, my faithful Friend.",
-      "[OUTRO]"
+      "[OUTRO]",
+      "And if tomorrow breaks my heart,Remind me we won't be apart.I may not know what lies before,But I'll still trust You, evermore.",
+      "And when there's nothing left to say,And all my dreams have slipped away,I know You'll never turn away..."
     ],
     "published": true
   },

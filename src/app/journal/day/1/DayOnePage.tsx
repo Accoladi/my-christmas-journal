@@ -42,9 +42,15 @@ export default function DayOnePage() {
   const lyricsTriggerRef = useRef<HTMLButtonElement>(null);
   const lyricsCloseRef = useRef<HTMLButtonElement>(null);
   const lyricsModalRef = useRef<HTMLElement>(null);
+  const modalWasOpenRef = useRef(false);
   useEffect(() => { document.body.classList.toggle("modal-open", lyricsOpen); return () => document.body.classList.remove("modal-open"); }, [lyricsOpen]);
   useEffect(() => {
-    if (!lyricsOpen) { lyricsTriggerRef.current?.focus(); return; }
+    if (!lyricsOpen) {
+      if (modalWasOpenRef.current) lyricsTriggerRef.current?.focus();
+      modalWasOpenRef.current = false;
+      return;
+    }
+    modalWasOpenRef.current = true;
     lyricsCloseRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") { setLyricsOpen(false); return; }
@@ -66,7 +72,7 @@ export default function DayOnePage() {
     {scripture && <section className="journal-section scripture-section primary-scripture" aria-labelledby="primary-scripture-title"><h2 id="primary-scripture-title">The Scripture</h2><p className="scripture-ref">{scripture.reference}</p>{scripture.passage?.map((text, i) => <p className="scripture-verse" key={i}>{text}</p>)}</section>}
     <div className="journal-layout">
       <article className="journal-article">
-        {reflection.map((text, i) => <Fragment key={i}>{text === "Before You Go" && <section className="resource-card song-card journal-song" aria-labelledby="song-invitation-title"><h3 id="song-invitation-title"><Icon name="music" /> Today&apos;s Song</h3><p className="song-invitation-title">Can You Hear Me from Here?</p><p className="song-invitation-copy">A song for the questions you may not know how to say aloud.</p><button ref={lyricsTriggerRef} className="song-open-button" type="button" onClick={() => setLyricsOpen(true)}><Icon name="music" /> Listen to the song</button></section>}{headings.has(text) ? <h2 className="journal-subheading">{restoreJournalPunctuation(text)}</h2> : <p>{restoreJournalPunctuation(text)}</p>}</Fragment>)}
+        {reflection.map((text, i) => <Fragment key={i}>{text === "Before You Go" && <section className="resource-card song-card journal-song" aria-label="Song: Can You Hear Me from Here?"><p className="song-invitation-title">Can You Hear Me from Here?</p><button ref={lyricsTriggerRef} className="song-open-button" type="button" onClick={() => setLyricsOpen(true)}><Icon name="music" /> Listen to the song</button></section>}{headings.has(text) ? <h2 className="journal-subheading">{restoreJournalPunctuation(text)}</h2> : <p>{restoreJournalPunctuation(text)}</p>}</Fragment>)}
       </article>
     </div>
     <footer className="journal-footer"><Link className="day-nav previous" href="/journal"><span>←</span> Journal</Link><div className="day-progress"><Icon name="book" /><strong>Day 1 of 25</strong><div aria-label="Day 1 selected" className="progress-dots">{Array.from({ length: 25 }, (_, i) => <span className={i === 0 ? "selected" : ""} key={i} />)}</div></div><Link className="day-nav next" href="/journal/day/2">Next Day: December 2 <span>→</span></Link></footer>
