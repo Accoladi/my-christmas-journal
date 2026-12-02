@@ -1,0 +1,81 @@
+/* Story page layout. Scoped to this route to keep shared pages untouched. */
+.story-page {
+  background-color: #fbf2e2;
+  background-image: radial-gradient(ellipse at 12% 20%, rgb(181 129 61 / 7%), transparent 40%), radial-gradient(rgb(122 83 43 / 4%) 0.45px, transparent 0.55px);
+  background-size: auto, 7px 7px;
+  color: #211712;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.story-page .story-header { height: 3.45rem; padding-inline: clamp(1rem, 3vw, 2.75rem); }
+.story-page .story-header .main-nav { flex-shrink: 0; gap: clamp(1rem, 2.8vw, 2.3rem); margin-left: auto; margin-right: clamp(.75rem, 2.6vw, 2.6rem); }
+.story-page .story-header .main-nav a { white-space: nowrap; }
+.story-page .story-header .main-nav a.active { color: var(--gold); }
+.story-page .story-hero { height: clamp(15rem, 23.5vw, 17rem); }
+.story-page .story-hero-image { object-position: center 48%; }
+.story-page .story-hero-overlay { background: linear-gradient(90deg, rgb(18 8 6 / 4%), rgb(35 11 13 / 12%) 48%, rgb(41 12 13 / 23%)); }
+.story-page .story-hero-content { left: 49%; padding: 0; text-align: center; top: 12%; width: 47%; }
+.story-page .story-hero-content h1 { color: #fff5dd; font-size: clamp(3.2rem, 6.8vw, 4.5rem); }
+.story-page .story-hero-content p { color: #fff4df; font-size: clamp(1.1rem, 2vw, 1.45rem); margin-top: .45rem; }
+.story-page .story-hero-ornament { justify-content: center; margin: .55rem auto; max-width: 26rem; }
+.story-page .story-hero-ornament span { flex: 1; max-width: 8rem; }
+.story-page .story-content { margin: auto; max-width: 1400px; padding: .3rem clamp(1.25rem, 4.2vw, 4rem) 0; position: relative; }
+.story-page .story-top-sprig { opacity: .96; position: absolute; right: -4rem; top: -.75rem; transform: scaleX(-1); width: 15rem; z-index: 0; }
+.story-page .story-row, .story-page .story-row.story-row-first, .story-page .story-row.story-row-second, .story-page .story-row.story-row-third {
+  align-items: center;
+  border: 0;
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns: minmax(16rem, .78fr) minmax(0, 1.35fr);
+  min-height: 0;
+  padding: 1.05rem 0;
+  position: relative;
+  z-index: 1;
+}
+.story-page .story-row.story-row-reverse { grid-template-columns: minmax(0, 1.35fr) minmax(16rem, .78fr); }
+.story-page .story-photo-frame { aspect-ratio: 1.36; background: #fffdf6; border: .45rem solid #fffdf6; box-shadow: 0 4px 12px rgb(72 45 18 / 19%); overflow: hidden; position: relative; transform: rotate(-1deg); }
+.story-page .story-row-reverse .story-photo-frame { transform: rotate(.8deg); }
+.story-page .story-photo-frame.story-photo-landscape { aspect-ratio: 1.68; }
+.story-page .story-photo-frame img { object-fit: cover; }
+.story-page .story-copy { align-self: center; max-width: 54rem; }
+.story-page .story-copy h2 { align-items: center; color: #890f20; display: flex; font-size: clamp(1.75rem, 3vw, 2.3rem); font-style: italic; font-weight: 700; gap: .9rem; line-height: 1.1; margin: 0 0 .7rem; }
+.story-page .story-copy h2::after { background: linear-gradient(90deg, #b9812b, transparent); content: ""; flex: 1; height: 1px; min-width: 2rem; }
+.story-page .story-copy p { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1rem, 1.4vw, 1.16rem); font-weight: 400; line-height: 1.32; margin: .55rem 0; }
+.story-page .story-row-divider { color: #b77b1d; gap: .3rem; margin: 0 auto; max-width: 56rem; }
+.story-page .story-row-divider span { background: linear-gradient(90deg, transparent, #bd8731 24%, #bd8731 76%, transparent); flex: 1; height: 1px; }
+.story-page .story-cta { padding: 1rem 0 4.2rem; position: relative; text-align: center; }
+.story-page .story-cta::before { background: linear-gradient(90deg, transparent, #bd8731 25%, #bd8731 75%, transparent); content: ""; height: 1px; left: 12%; position: absolute; right: 12%; top: 0; }
+.story-page .story-cta::after { background: radial-gradient(ellipse at 8% 130%, #fff 0 33%, transparent 34%), radial-gradient(ellipse at 27% 135%, #fff 0 35%, transparent 36%), radial-gradient(ellipse at 76% 132%, #fff 0 34%, transparent 35%), radial-gradient(ellipse at 96% 130%, #fff 0 34%, transparent 35%); bottom: 0; content: ""; height: 4.3rem; left: -5vw; opacity: .9; pointer-events: none; position: absolute; right: -5vw; }
+.story-page .story-cta .button { font-family: Georgia, serif; font-size: 1.25rem; font-style: italic; font-weight: 400; gap: .7rem; min-width: min(23rem, 90%); padding: .8rem 1.4rem; position: relative; z-index: 1; }
+.story-page .story-cta .button span { color: var(--gold); font-size: 1.6rem; }
+.story-page .story-cta-sprig { aspect-ratio: 2164 / 727; overflow: visible; position: absolute; top: 50%; width: 9rem; z-index: 1; }
+.story-page .story-cta-sprig img { object-fit: contain; }
+.story-page .story-cta-sprig-left { left: calc(50% - 19rem); transform: translateY(-50%) rotate(-3deg); }
+.story-page .story-cta-sprig-right { right: calc(50% - 19rem); transform: translateY(-50%) scaleX(-1) rotate(-3deg); }
+.story-page .story-top-sprig.story-cta-sprig { left: auto; right: -1rem; top: -.75rem; transform: scaleX(-1); width: 15rem; z-index: 0; }
+
+@media (max-width: 850px) {
+  .story-page .story-header { height: auto; min-height: 4rem; flex-wrap: wrap; }
+  .story-page .story-header .main-nav { margin-right: 0; }
+}
+@media (max-width: 760px) {
+  .story-page .story-hero { height: 15rem; }
+  .story-page .story-hero-content { left: 39%; top: 16%; width: 58%; }
+  .story-page .story-hero-content h1 { font-size: clamp(2.5rem, 9vw, 3.5rem); }
+  .story-page .story-content { padding-inline: 1.1rem; }
+  .story-page .story-row, .story-page .story-row.story-row-first, .story-page .story-row.story-row-second, .story-page .story-row.story-row-third, .story-page .story-row.story-row-reverse { display: flex; flex-direction: column; gap: 1.2rem; padding: 1.3rem 0; }
+  .story-page .story-row-reverse .story-photo-frame { order: -1; }
+  .story-page .story-copy { width: 100%; }
+  .story-page .story-photo-frame { margin: 0 auto; width: min(100%, 30rem); }
+  .story-page .story-cta-sprig { width: 5.5rem; }
+  .story-page .story-cta-sprig-left { left: 0; }
+  .story-page .story-cta-sprig-right { right: 0; }
+}
+@media (max-width: 480px) {
+  .story-page .story-hero { height: 13.5rem; }
+  .story-page .story-hero-content { left: 34%; top: 17%; width: 63%; }
+  .story-page .story-hero-content h1 { font-size: 2.25rem; }
+  .story-page .story-hero-content p { font-size: .95rem; }
+  .story-page .story-copy h2 { font-size: 1.65rem; }
+  .story-page .story-copy p { font-size: 1rem; line-height: 1.42; }
+}

@@ -162,6 +162,14 @@ export default function Home() {
       </section>
 
       <section className="invitation section-paper" id="story">
+        <Image
+          className="invitation-sketch-bg"
+          src={sitePath("/images/home/my-story/bg.png")}
+          alt=""
+          fill
+          sizes="100vw"
+          aria-hidden="true"
+        />
         <div className="invitation-inner">
           <div className="portrait-wrap">
             <Image
@@ -234,6 +242,22 @@ export default function Home() {
       </section>
 
       <section className="journey section-paper" id="journey">
+        <div className="journey-background-art journey-background-top" aria-hidden="true">
+          <Image
+            src={sitePath("/images/home/journey/top-bg.png")}
+            alt=""
+            fill
+            sizes="100vw"
+          />
+        </div>
+        <div className="journey-background-art journey-background-bottom" aria-hidden="true">
+          <Image
+            src={sitePath("/images/home/journey/bottom-bg.png")}
+            alt=""
+            fill
+            sizes="100vw"
+          />
+        </div>
         <JourneySprig side="left" />
         <JourneySprig side="right" />
         <div className="ornament ornament-dark" aria-hidden="true">

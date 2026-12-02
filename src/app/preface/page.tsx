@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import "./preface-page.css";
 import { sitePath } from "@/lib/site-path";
 
 function TreeIcon() {

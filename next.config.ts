@@ -3,7 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
-  basePath: process.env.NODE_ENV === "production" ? "/my-christmas-journal" : "",
+  // The custom domain serves this project from the domain root.
+  basePath: "",
   images: {
     unoptimized: true,
     localPatterns: [
