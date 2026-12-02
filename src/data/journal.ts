@@ -1,4 +1,4 @@
-export type JournalDay = { day: number; title: string; scripture: string; song: string; hero?: string; portrait?: string; songBanner?: string; titleRibbon?: string; lyrics: string[]; published: boolean; };
+export type JournalDay = { day: number; title: string; scripture: string; song: string; songAudio?: string; hero?: string; portrait?: string; songBanner?: string; titleRibbon?: string; lyrics: string[]; published: boolean; };
 
 export const journalDays: JournalDay[] = [
   {
@@ -6,6 +6,7 @@ export const journalDays: JournalDay[] = [
     "title": "God, Are You Still There?",
     "scripture": "Psalm 13:1–2",
     "song": "Can You Hear Me from Here?",
+    "songAudio": "Can You Hear Me from Here_.mp3",
     "hero": "hero.jpeg",
     "portrait": "portrait.png",
     "songBanner": "song-banner.png",
@@ -50,6 +51,7 @@ export const journalDays: JournalDay[] = [
     "title": "When Heaven Goes Silent",
     "scripture": "Psalm 22:1–2",
     "song": "The Silence Between My Prayers",
+    "songAudio": "The Silence Between My Prayers.mp3",
     "hero": "day-2-hero.jpeg",
     "portrait": "day-2-portrait.png",
     "songBanner": "day-2-song-banner.png",
@@ -91,6 +93,7 @@ export const journalDays: JournalDay[] = [
     "title": "I Thought My Life Would Be Different",
     "scripture": "Proverbs 13:12",
     "song": "The Star is Lost",
+    "songAudio": "The Star is Lost.mp3",
     "hero": "day-3-hero.jpeg",
     "portrait": "day-3-portrait.png",
     "songBanner": "day-3-song-banner.png",
@@ -143,6 +146,7 @@ export const journalDays: JournalDay[] = [
     "title": "When There’s Nobody Left to Call",
     "scripture": "Psalm 34:18",
     "song": "The Part I Cannot Sing",
+    "songAudio": "The Part I Cannot Sing.mp3",
     "hero": "day-4-hero.jpeg",
     "portrait": "day-4-portrait.png",
     "songBanner": "day-4-song-banner.png",
@@ -224,6 +228,7 @@ export const journalDays: JournalDay[] = [
     "title": "I Want to Believe, But I Don’t Know How",
     "scripture": "Mark 9:24",
     "song": "If This Is You",
+    "songAudio": "If This  Is You.mp3",
     "hero": "day-5-hero.jpeg",
     "portrait": "day-5-portrait.png",
     "songBanner": "day-5-song-banner.png",
