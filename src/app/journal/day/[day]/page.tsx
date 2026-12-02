@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { journalDays } from "@/data/journal";
-import PublishedDayPage from "./PublishedDayPage";
+import DayReleaseGate from "./DayReleaseGate";
 
 export function generateStaticParams() {
   return journalDays.filter((entry) => entry.day > 1).map((entry) => ({ day: String(entry.day) }));
@@ -28,5 +28,5 @@ export default async function Page({ params }: { params: Promise<{ day: string }
   const { day } = await params;
   const entry = journalDays.find((item) => item.day === Number(day));
   if (!entry || entry.day === 1) notFound();
-  return <PublishedDayPage entry={entry} />;
+  return <DayReleaseGate day={entry.day} />;
 }

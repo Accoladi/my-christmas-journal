@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   description: "Explore all 25 days of Randall Bayne's Christmas journal.",
 };
 
-const featuredDays = journalDays.slice(0, 5);
-const lockedDays = Array.from({ length: 20 }, (_, index) => index + 6);
+const featuredDays = journalDays.slice(0, 2);
+const lockedDays = Array.from({ length: 23 }, (_, index) => index + 3);
 const heroExtensions: Record<number, string> = {
   1: "jpeg",
   2: "png",
@@ -85,13 +85,13 @@ export default function JournalIndexPage() {
         </div>
         <div className="journey-locked-grid" aria-label="Upcoming December reflections">
           {lockedDays.map((day) => (
-            <div className="journey-locked-card" key={day}>
+            <Link className="journey-locked-card" href={`/journal/day/${day}`} aria-label={`Open December ${day} release page`} key={day}>
               <span className="journey-locked-date">DECEMBER {day}</span>
               <span className="journey-locked-copy">
                 <LockIcon />
                 <em>Coming Dec {day}</em>
               </span>
-            </div>
+            </Link>
           ))}
         </div>
       </section>

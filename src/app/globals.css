@@ -486,6 +486,14 @@ a:focus-visible,
   justify-content: center;
   min-height: 3.2rem;
   padding: 0.3rem 0.4rem;
+  text-decoration: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+.journey-locked-card:hover,
+.journey-locked-card:focus-visible {
+  border-color: #ae762a;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 85%), 0 3px 10px rgb(70 44 21 / 16%);
+  transform: translateY(-1px);
 }
 .journey-locked-date {
   color: #78131b;
@@ -905,9 +913,13 @@ a:focus-visible,
 .song-dialog-playback .song-recording-unavailable { background: transparent; color: #fff4d9; font-family: Georgia, serif; font-size: .98rem; line-height: 1.45; margin: 0; padding: 0; text-align: center; }
 .song-dialog-lyrics { background: radial-gradient(ellipse at 50% 35%, #fff9eb 0%, #f9ecd4 72%, #ead7b8 100%); border: 2px solid #d39a45; border-radius: 1.45rem; color: #21170f; min-height: 0; overflow: auto; padding: clamp(1.5rem, 4vw, 3.8rem) clamp(1.25rem, 5vw, 4.5rem); scrollbar-color: #b77a2d #f8ead1; }
 .song-dialog-lyrics h2 { color: var(--burgundy); font-family: Georgia, serif; font-size: clamp(1.7rem, 3vw, 2.7rem); font-style: italic; line-height: 1.1; margin: 0 2rem 1.6rem 0; }
-.song-dialog-lyrics h3 { color: #81501d; font-family: Georgia, serif; font-size: 1rem; font-style: italic; margin: 1.45rem 0 .35rem; }
+.song-dialog-lyrics h3 { color: #81501d; font-family: Georgia, serif; font-size: 1rem; font-style: italic; margin: 2rem 0 .6rem; }
 .song-dialog-lyrics h3:first-child { margin-top: 0; }
+.song-dialog-lyrics > section { margin-top: 1.35rem; }
+.song-dialog-lyrics > section:first-of-type { margin-top: 0; }
+.song-dialog-lyrics > section > h3 { margin: 0 0 .65rem; }
 .song-dialog-lyrics p { color: #20170f; font-family: Georgia, serif; font-size: clamp(1rem, 1.25vw, 1.22rem); line-height: 1.65; margin: 0; white-space: pre-line; }
+.song-dialog-lyrics p + p { margin-top: .8rem; }
 .lyrics-modal .song-dialog-close { background: var(--burgundy); border: 3px solid #f3c65e; border-radius: 50%; box-shadow: 0 2px 10px rgb(0 0 0 / 45%); box-sizing: border-box; color: white; display: grid; height: 3.2rem; padding: 0; place-items: center; right: 1.1rem; top: 1.1rem; width: 3.2rem; z-index: 2; }
 .lyrics-modal .song-dialog-close .journal-icon { height: 1.35rem; width: 1.35rem; }
 @media (max-width: 767px) {
@@ -928,7 +940,7 @@ a:focus-visible,
   .song-dialog-playback .song-recording-unavailable { font-size: .87rem; }
   .song-dialog-lyrics { flex: 1 1 auto; padding: 1rem 1rem 1.25rem; }
   .song-dialog-lyrics h2 { font-size: 1.55rem; margin-bottom: 1rem; }
-  .song-dialog-lyrics h3 { margin-top: 1.1rem; }
+  .song-dialog-lyrics h3 { margin-top: 1.5rem; }
   .song-dialog-lyrics p { font-size: 1rem; line-height: 1.55; }
   .lyrics-modal .song-dialog-close { height: 2.75rem; right: .9rem; top: .9rem; width: 2.75rem; }
 }
@@ -1503,7 +1515,7 @@ a:focus-visible,
 .preface-winter-art { left: auto !important; object-fit: cover; object-position: 62% center; right: 0 !important; top: 0 !important; width: 34% !important; z-index: -1; }
 .preface-letter::after { background: linear-gradient(90deg, #fbf3e7 0%, #fbf3e7 61%, rgb(251 243 231 / 90%) 69%, rgb(251 243 231 / 0%) 100%); content: ""; inset: 0 25% 0 0; pointer-events: none; position: absolute; z-index: -1; }
 .preface-letter-copy { max-width: 39.5rem; position: relative; z-index: 1; }
-.preface-letter-copy p { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1rem, 1.68vw, 1.1rem); font-weight: 400; line-height: 1.29; margin: 0 0 .72rem; }
+.preface-letter-copy p { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1rem, 1.68vw, 1.1rem); font-weight: 400; line-height: 1.65; margin: 0 0 1rem; }
 .preface-first { align-items: baseline; display: flex; margin-bottom: .65rem !important; }
 .drop-cap { color: #920f20; float: none; font-size: 6rem; font-style: italic; font-weight: 400; line-height: .72; margin: 0 .45rem 0 0; }
 .preface-letter-copy > .preface-divider { margin: 1.05rem 0 1.1rem; max-width: 25rem; }
@@ -1560,7 +1572,7 @@ a:focus-visible,
   .preface-hero-kicker { font-size: 1.45rem; }
   .preface-hero-content h1 { font-size: 1.65rem; }
   .desktop-break { display: none; }
-  .preface-letter-copy p { font-size: 1rem; line-height: 1.38; }
+  .preface-letter-copy p { font-size: 1rem; line-height: 1.65; margin-bottom: .9rem; }
   .drop-cap { font-size: 5rem; }
   .preface-journey-button { font-size: 1rem; min-height: 3.6rem; padding-inline: 1.2rem; }
 }
