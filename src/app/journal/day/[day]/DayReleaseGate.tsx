@@ -6,9 +6,15 @@ import { journalDays } from "@/data/journal";
 import JournalHeader from "@/components/JournalHeader";
 import PublishedDayPage from "./PublishedDayPage";
 
+const JOURNAL_RELEASE_YEAR = 2026;
+
 function hasOpened(day: number) {
+  if (process.env.NODE_ENV === "development") return true;
   const now = new Date();
-  return now.getMonth() !== 11 || now.getDate() >= day;
+  return now.getFullYear() > JOURNAL_RELEASE_YEAR || (
+    now.getFullYear() === JOURNAL_RELEASE_YEAR &&
+    (now.getMonth() > 11 || (now.getMonth() === 11 && now.getDate() >= day))
+  );
 }
 
 export default function DayReleaseGate({ day }: { day: number }) {
