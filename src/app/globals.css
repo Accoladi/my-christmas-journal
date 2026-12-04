@@ -905,6 +905,7 @@ a:focus-visible,
 .lyrics-modal.song-dialog { background: linear-gradient(145deg, #681018, #3c090d); border: 5px double #e4ad46; border-radius: 2rem; box-shadow: 0 18px 70px rgb(0 0 0 / 55%), inset 0 0 0 2px #f9d27b; display: grid; gap: .6rem; grid-template-columns: minmax(18rem, 1fr) minmax(0, 1fr); height: min(88vh, 58rem); max-height: min(88vh, 58rem); max-width: 88rem; overflow: visible; padding: .65rem; width: min(96vw, 88rem); }
 .song-dialog-art { background: #251711; border: 2px solid #cf9135; border-radius: 1.45rem; min-height: 0; overflow: hidden; position: relative; }
 .song-dialog-art > img { object-fit: cover; object-position: center; }
+@media (min-width: 701px) { .song-dialog-art-contained { align-self: center; aspect-ratio: 3 / 4; box-sizing: border-box; height: min(88vh, calc((min(96vw, 88rem) - 2.6rem) * .6667)); max-height: 100%; width: 100%; } }
 .song-dialog-cover-copy { align-items: center; background: linear-gradient(180deg, rgb(34 15 10 / 82%), rgb(34 15 10 / 34%) 78%, transparent); color: #fff4d9; display: flex; flex-direction: column; justify-content: flex-start; left: 0; padding: 1.4rem 3.5rem 1.5rem 1.25rem; position: absolute; right: 0; text-align: center; text-shadow: 0 2px 8px rgb(0 0 0 / 80%); top: 0; }
 .song-dialog-cover-copy span { color: #f4d273; font: 600 .76rem Georgia, serif; letter-spacing: .14em; text-transform: uppercase; }
 .song-dialog-cover-copy h2 { color: #fff4d9 !important; font: italic 700 clamp(1.5rem, 2.7vw, 2.5rem) Georgia, serif; line-height: 1.12; margin: .5rem 0 0; max-width: 20ch; }
