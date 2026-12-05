@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
+  // The author's private-note preview is intentionally a development-only route.
+  pageExtensions:
+    process.env.NODE_ENV === "development" ? ["dev.tsx", "tsx", "ts"] : ["tsx", "ts"],
   // The custom domain serves this project from the domain root.
   basePath: "",
   images: {

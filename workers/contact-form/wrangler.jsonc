@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "journal-contact-form",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-03",
+  "vars": {
+    "ALLOWED_ORIGINS": "http://localhost:3000,https://mychristmasjournal.com,https://www.mychristmasjournal.com",
+    "BREVO_SENDER_EMAIL": "randall@mychristmasjournal.com",
+    "BREVO_RECIPIENT_EMAIL": "randall@mychristmasjournal.com"
+  }
+}

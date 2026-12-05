@@ -20,6 +20,8 @@ function asset(day: number, kind: "hero" | "portrait" | "song-banner" | "title-r
   if (day === 2 && kind === "portrait") return sitePath("/images/journal/days/2/song-cover.png");
   if (day === 3 && kind === "portrait") return sitePath("/images/journal/days/3/song_cover.png");
   if (day === 4 && kind === "portrait") return sitePath("/images/journal/days/4/song_cover.png");
+  if (day === 5 && kind === "portrait") return sitePath("/images/journal/days/5/song_cover.png");
+  if (day === 7 && kind === "portrait") return sitePath("/images/journal/days/7/hero.jpeg");
   const heroExt = [2, 3, 4, 8].includes(day) ? "png" : "jpeg";
   const portraitExt = day === 10 ? "jpeg" : "png";
   const ext = kind === "hero" ? heroExt : kind === "portrait" ? portraitExt : "png";
@@ -71,7 +73,7 @@ export default function PublishedDayPage({ entry }: { entry: JournalDay }) {
   const heroSrc = entry.published ? asset(entry.day, "hero") : asset(1, "hero");
   const headings = new Set(reflectionHeadings[entry.day] ?? []);
   const scripture = primaryScriptures[entry.day];
-  const containSongCover = entry.day === 3 || entry.day === 4;
+  const containSongCover = entry.day === 3 || entry.day === 4 || entry.day === 5;
   const song = entry.song ? <section className="resource-card song-card journal-song" aria-label={`Song: ${entry.song}`}><p className="song-invitation-title">{entry.song}</p>{entry.day > 5 && <p className="song-invitation-copy">Listen to today&apos;s original song and follow along with the lyrics.</p>}<button ref={lyricsTriggerRef} className="song-open-button" type="button" onClick={() => setLyricsOpen(true)}><Icon name="music" /> Listen to the song</button></section> : null;
   return <main className="journal-page">
     <JournalHeader />
