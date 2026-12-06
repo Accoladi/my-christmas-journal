@@ -48,13 +48,10 @@ export default function JournalDayGrid() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const featuredDays = journalDays.filter((entry) => availableDayNumbers.has(entry.day));
-  const lockedDays = journalDays.filter((entry) => entry.day > 1 && !availableDayNumbers.has(entry.day));
-
   return (
-    <>
-      <div className="journey-feature-grid" aria-label="Available December reflections">
-        {featuredDays.map((entry) => (
+    <div className="journey-day-grid" aria-label="December reflections">
+      {journalDays.map((entry) =>
+        availableDayNumbers.has(entry.day) ? (
           <Link
             className="journey-feature-card"
             href={`/journal/day/${entry.day}`}
@@ -74,10 +71,7 @@ export default function JournalDayGrid() {
               Read Reflection <span aria-hidden="true">→</span>
             </span>
           </Link>
-        ))}
-      </div>
-      <div className="journey-locked-grid" aria-label="Upcoming December reflections">
-        {lockedDays.map((entry) => (
+        ) : (
           <Link
             className="journey-locked-card"
             href={`/journal/day/${entry.day}`}
@@ -90,8 +84,8 @@ export default function JournalDayGrid() {
               <em>Coming Dec {entry.day}</em>
             </span>
           </Link>
-        ))}
-      </div>
-    </>
+        ),
+      )}
+    </div>
   );
 }
