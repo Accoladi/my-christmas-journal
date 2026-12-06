@@ -1,16 +1,6 @@
 import Image from "next/image";
-import { journalDays } from "@/data/journal";
 import { sitePath } from "@/lib/site-path";
-
-const featuredDays = journalDays.slice(0, 5);
-const lockedDays = Array.from({ length: 20 }, (_, index) => index + 6);
-const heroExtensions: Record<number, string> = {
-  1: "jpeg",
-  2: "png",
-  3: "png",
-  4: "png",
-  5: "jpeg",
-};
+import JournalDayGrid from "./journal/JournalDayGrid";
 
 function Icon({
   children,
@@ -49,16 +39,6 @@ function BookIcon() {
       <path d="M4 5.5c2.7-.8 5.1-.1 8 1.7v12.3c-2.9-1.8-5.3-2.5-8-1.7z" />
       <path d="M20 5.5c-2.7-.8-5.1-.1-8 1.7v12.3c2.9-1.8 5.3-2.5-8-1.7z" />
     </Icon>
-  );
-}
-
-function LockIcon() {
-  return (
-    <svg className="journey-lock-icon" viewBox="0 0 16 16" aria-hidden="true">
-      <rect x="3.25" y="7" width="9.5" height="7" rx="1.2" />
-      <path d="M5.25 7V4.8a2.75 2.75 0 0 1 5.5 0V7" />
-      <circle cx="8" cy="10.5" r=".7" />
-    </svg>
   );
 }
 
@@ -269,40 +249,7 @@ export default function Home() {
         <p className="journey-intro">
           Join me for 25 days of reflections, Scripture, and original songs — one day at a time.
         </p>
-        <div className="journey-feature-grid">
-          {featuredDays.map((entry) => (
-            <a
-              className="journey-feature-card"
-              href={`/journal/day/${entry.day}`}
-              aria-label={`Read December ${entry.day}: ${entry.title}`}
-              key={entry.day}
-            >
-              <Image
-                src={sitePath(`/images/journal/days/${entry.day}/hero.${heroExtensions[entry.day]}`)}
-                alt=""
-                fill
-                sizes="(max-width: 560px) 44vw, (max-width: 850px) 30vw, (max-width: 1400px) 20vw, 260px"
-              />
-              <span className="journey-card-shade" />
-              <span className="journey-feature-date">DECEMBER {entry.day}</span>
-              <span className="journey-feature-title">{entry.title}</span>
-              <span className="journey-read-link">
-                Read Reflection <span aria-hidden="true">→</span>
-              </span>
-            </a>
-          ))}
-        </div>
-        <div className="journey-locked-grid" aria-label="Upcoming December reflections">
-          {lockedDays.map((day) => (
-            <div className="journey-locked-card" key={day}>
-              <span className="journey-locked-date">DECEMBER {day}</span>
-              <span className="journey-locked-copy">
-                <LockIcon />
-                <em>Coming Dec {day}</em>
-              </span>
-            </div>
-          ))}
-        </div>
+        <JournalDayGrid />
       </section>
 
       {/* Temporarily hidden at the author's request.
