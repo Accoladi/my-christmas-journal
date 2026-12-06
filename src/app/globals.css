@@ -390,16 +390,17 @@ a:focus-visible,
 .journey-day-grid {
   display: grid;
   gap: clamp(0.55rem, 1.2vw, 1rem);
+  grid-auto-rows: 3rem;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: auto;
   max-width: 1320px;
 }
 .journey-feature-card {
-  aspect-ratio: 1.04;
   border: 1px solid rgb(119 74 34 / 35%);
   border-radius: 0.55rem;
   box-shadow: 0 3px 8px rgb(61 28 9 / 18%);
   color: var(--ivory);
+  grid-row: span 4;
   overflow: hidden;
   position: relative;
   text-align: center;
@@ -465,7 +466,6 @@ a:focus-visible,
 }
 .journey-locked-card {
   align-items: center;
-  aspect-ratio: 1.04;
   background:
     radial-gradient(ellipse at 0% 100%, rgb(177 157 120 / 10%), transparent 45%),
     linear-gradient(135deg, #fdf9f0, #f3ead9);
@@ -489,7 +489,7 @@ a:focus-visible,
 .journey-locked-date {
   color: #78131b;
   font-family: var(--font-heading), Georgia, serif;
-  font-size: clamp(0.9rem, 1.4vw, 1.3rem);
+  font-size: clamp(0.66rem, 0.95vw, 0.82rem);
   font-weight: 700;
   line-height: 1.15;
 }
@@ -750,6 +750,7 @@ a:focus-visible,
     border-bottom: 0;
   }
   .journey-day-grid {
+    grid-auto-rows: clamp(2.5rem, 10vw, 3.5rem);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .note-callout {
