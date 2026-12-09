@@ -3,6 +3,7 @@ interface Env {
   BREVO_SENDER_EMAIL: string;
   BREVO_RECIPIENT_EMAIL: string;
   ALLOWED_ORIGINS: string;
+  TURNSTILE_SECRET_KEY?: string;
 }
 
 interface ContactNote {
@@ -12,6 +13,7 @@ interface ContactNote {
   prayer: boolean;
   conversation: boolean;
   website?: string;
+  turnstileToken: string;
 }
 
 const jsonHeaders = { "Content-Type": "application/json; charset=utf-8" };
@@ -41,7 +43,10 @@ function validNote(value: unknown): value is ContactNote {
     note.message.length <= 5000 &&
     typeof note.prayer === "boolean" &&
     typeof note.conversation === "boolean" &&
-    (note.website === undefined || typeof note.website === "string")
+    (note.website === undefined || typeof note.website === "string") &&
+    typeof note.turnstileToken === "string" &&
+    note.turnstileToken.length > 0 &&
+    note.turnstileToken.length <= 2048
   );
 }
 
@@ -87,6 +92,39 @@ const contactFormWorker = {
 
     // Quietly discard bot submissions caught by the honeypot.
     if (input.website?.trim()) return response({ ok: true }, 200, origin, allowedOrigin);
+
+    if (!env.TURNSTILE_SECRET_KEY) {
+      return response({ ok: false, error: "Form verification is not configured." }, 503, origin, allowedOrigin);
+    }
+
+    let verification: {
+      success?: boolean;
+      hostname?: string;
+      action?: string;
+    };
+    try {
+      const verifyResponse = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          secret: env.TURNSTILE_SECRET_KEY,
+          response: input.turnstileToken,
+        }),
+      });
+      if (!verifyResponse.ok) throw new Error("Turnstile verification failed");
+      verification = await verifyResponse.json();
+    } catch {
+      return response({ ok: false, error: "Form verification is unavailable." }, 502, origin, allowedOrigin);
+    }
+
+    const expectedHostname = new URL(origin).hostname;
+    if (
+      !verification.success ||
+      verification.hostname !== expectedHostname ||
+      verification.action !== "private_note"
+    ) {
+      return response({ ok: false, error: "Please complete the security check again." }, 403, origin, allowedOrigin);
+    }
 
     const textContent = [
       "A private note was sent through My Christmas Journal.",

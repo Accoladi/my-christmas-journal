@@ -1,7 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+
+type TurnstileRenderOptions = {
+  sitekey: string;
+  action: string;
+  theme: "light";
+  callback: (token: string) => void;
+  "expired-callback": () => void;
+  "error-callback": () => void;
+};
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (container: HTMLElement, options: TurnstileRenderOptions) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId: string) => void;
+    };
+  }
+}
 
 function TreeIcon() {
   return (
@@ -29,6 +48,64 @@ function HollyDivider() {
 export default function PrivateNotePage() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReady, setTurnstileReady] = useState(false);
+  const [turnstileError, setTurnstileError] = useState(false);
+  const turnstileContainer = useRef<HTMLDivElement>(null);
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+  useEffect(() => {
+    if (!siteKey || !turnstileContainer.current) return;
+
+    let widgetId: string | undefined;
+    let cancelled = false;
+    const container = turnstileContainer.current;
+    const scriptUrl = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    let script = document.querySelector<HTMLScriptElement>(`script[src="${scriptUrl}"]`);
+    let createdScript = false;
+
+    const renderWidget = () => {
+      if (cancelled || !window.turnstile || widgetId) return;
+      widgetId = window.turnstile.render(container, {
+        sitekey: siteKey,
+        action: "private_note",
+        theme: "light",
+        callback: (token) => {
+          setTurnstileToken(token);
+          setTurnstileError(false);
+        },
+        "expired-callback": () => setTurnstileToken(""),
+        "error-callback": () => {
+          setTurnstileToken("");
+          setTurnstileError(true);
+        },
+      });
+      setTurnstileReady(true);
+    };
+
+    if (window.turnstile) {
+      renderWidget();
+    } else {
+      if (!script) {
+        script = document.createElement("script");
+        script.src = scriptUrl;
+        script.async = true;
+        script.defer = true;
+        document.head.append(script);
+        createdScript = true;
+      }
+      script.addEventListener("load", renderWidget);
+      script.addEventListener("error", () => setTurnstileError(true), { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      script?.removeEventListener("load", renderWidget);
+      if (widgetId) window.turnstile?.remove(widgetId);
+      if (createdScript) script?.remove();
+      setTurnstileReady(false);
+    };
+  }, [siteKey]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,6 +113,11 @@ export default function PrivateNotePage() {
     if (!endpoint) {
       setStatus("error");
       setStatusMessage("The contact form is not connected yet. Your message was not sent.");
+      return;
+    }
+    if (!siteKey || !turnstileToken) {
+      setStatus("error");
+      setStatusMessage("Please complete the security check before sending your note.");
       return;
     }
 
@@ -48,6 +130,7 @@ export default function PrivateNotePage() {
       prayer: formData.get("prayer") === "on",
       conversation: formData.get("conversation") === "on",
       website: String(formData.get("website") ?? ""),
+      turnstileToken,
     };
 
     setStatus("sending");
@@ -62,9 +145,13 @@ export default function PrivateNotePage() {
       if (!response.ok || !result.ok) throw new Error("Submission failed");
 
       form.reset();
+      setTurnstileToken("");
+      window.turnstile?.reset();
       setStatus("sent");
       setStatusMessage("Your note has been sent. Thank you for reaching out.");
     } catch {
+      setTurnstileToken("");
+      window.turnstile?.reset();
       setStatus("error");
       setStatusMessage("Your note could not be sent. Please try again in a little while.");
     }
@@ -194,6 +281,26 @@ export default function PrivateNotePage() {
               <input type="checkbox" name="conversation" />
               <span>I would like to speak with you</span>
             </label>
+            <div className="private-note-turnstile">
+              {siteKey ? (
+                <>
+                  <div ref={turnstileContainer} />
+                  <p className="private-note-verification-hint" aria-live="polite">
+                    {turnstileError
+                      ? "The security check couldn’t load. Please refresh and try again."
+                      : !turnstileReady
+                        ? "Loading security check…"
+                        : !turnstileToken
+                          ? "Complete the security check to send your note."
+                          : "Security check complete."}
+                  </p>
+                </>
+              ) : (
+                <p className="private-note-verification-hint" role="status">
+                  The security check is not configured yet. Your note cannot be sent.
+                </p>
+              )}
+            </div>
             <button className={"private-note-submit"} type="submit" disabled={status === "sending"}>
               {status === "sending" ? "Sending…" : "Send Private Note"}
             </button>

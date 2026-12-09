@@ -22,19 +22,30 @@ The endpoint will be:
 https://journal-contact-form.randall-bayne.workers.dev
 ```
 
+## Configure Turnstile
+
+Create a Turnstile widget in Cloudflare and allow the hostnames `localhost`,
+`mychristmasjournal.com`, and `www.mychristmasjournal.com`. The Worker checks
+that the verified token hostname matches the request origin and that its action
+is `private_note`.
+
+Add the widget's secret key to this Worker as a **Secret** named
+`TURNSTILE_SECRET_KEY`. Keep it out of the repository. A missing secret causes
+the Worker to reject submissions. Server-side Siteverify validation is
+required; the browser widget alone does not protect the form.
+
 ## Connect the local preview
 
 At the repository root, create `.env.local` (it is gitignored) and set:
 
 ```text
 NEXT_PUBLIC_CONTACT_FORM_ENDPOINT=https://journal-contact-form.randall-bayne.workers.dev
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=your-public-site-key
 ```
 
 Restart `npm run dev` after changing the environment file. The private-note
 page remains a development-only route and is not included in the static export.
 
-Before making the form public, add a Cloudflare Turnstile challenge with
-server-side token validation and an endpoint rate limit. CORS origin checks are
-not a substitute for bot protection. Update the form's privacy statement to
-identify Brevo as an email processor before collecting real personal or prayer
-request messages.
+The private-note page remains a development-only route and is not included in
+the static export. Before making it public, configure endpoint rate limiting
+and update the privacy statement to identify Brevo as an email processor.

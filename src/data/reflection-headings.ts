@@ -60,5 +60,9 @@ export const reflectionHeadings: Record<number, string[]> = {
     "Scripture: Matthew 11:28–30",
     "Today's Prayer",
     "Before You Go"
+  ],
+  "9": [
+    "Today's Prayer",
+    "Before You Go"
   ]
 };
