@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { sitePath } from "@/lib/site-path";
+import PrivateNoteLink from "@/components/PrivateNoteLink";
 import "./story-page.css";
 
 function Icon({ children }: { children: React.ReactNode }) {
@@ -66,9 +67,7 @@ export default function StoryPage() {
           <Link href="/preface">Preface</Link>
           <Link href="/#journey">The Journal</Link>
         </nav>
-        {/* Temporarily hidden at the author's request.
-        <Link className="header-note" href="/#note"><MailIcon /><span>Send a Private Note</span></Link>
-        */}
+        <PrivateNoteLink />
       </header>
 
       <section className="story-hero">
@@ -153,6 +152,9 @@ export default function StoryPage() {
           <PineSprig className="story-cta-sprig-left" />
           <Link className="button button-primary" href="/#journey">
             <em>Begin the 25-Day Journey</em> <span aria-hidden="true">→</span>
+          </Link>
+          <Link className="button button-primary" href="/private-note/">
+            Send a Private Note
           </Link>
           <PineSprig className="story-cta-sprig-right" />
         </div>

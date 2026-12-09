@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { sitePath } from "@/lib/site-path";
 import JournalDayGrid from "./journal/JournalDayGrid";
+import PrivateNoteLink from "@/components/PrivateNoteLink";
 
 function Icon({
   children,
@@ -104,11 +105,7 @@ export default function Home() {
           <a href={sitePath("/preface")}>Preface</a>
           <a href={sitePath("/journal")}>The Journal</a>
         </nav>
-        {/* Temporarily hidden at the author's request.
-        <a className="header-note" href="#note">
-          <MailIcon /> <span>Send a Private Note</span>
-        </a>
-        */}
+        <PrivateNoteLink />
       </header>
 
       <section className="hero" id="top">
@@ -252,7 +249,6 @@ export default function Home() {
         <JournalDayGrid />
       </section>
 
-      {/* Temporarily hidden at the author's request.
       <section className="note-callout" id="note">
         <div className="note-icon">
           <MailIcon />
@@ -264,11 +260,10 @@ export default function Home() {
             memory, a question, or a piece of your story.
           </p>
         </div>
-        <a className="button button-primary" href="#note">
+        <a className="button button-primary" href="/private-note/">
           <MailIcon /> Send a Private Note
         </a>
       </section>
-      */}
     </main>
   );
 }

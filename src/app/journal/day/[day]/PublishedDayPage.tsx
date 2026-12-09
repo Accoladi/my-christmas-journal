@@ -76,22 +76,22 @@ export default function PublishedDayPage({ entry }: { entry: JournalDay }) {
   const scripture = primaryScriptures[entry.day];
   const containSongCover = entry.day === 3 || entry.day === 4 || entry.day === 5 || entry.day === 9;
   const song = entry.song ? <section className="resource-card song-card journal-song" aria-label={`Song: ${entry.song}`}><p className="song-invitation-title">{entry.song}</p>{entry.day > 5 && <p className="song-invitation-copy">Listen to today&apos;s original song and follow along with the lyrics.</p>}<button ref={lyricsTriggerRef} className="song-open-button" type="button" onClick={() => setLyricsOpen(true)}><Icon name="music" /> Listen to the song</button></section> : null;
-  let inDayNinePrayer = false;
+  const prayerStart = entry.day === 9 ? reflection.indexOf("Today's Prayer") : -1;
+  const prayerEnd = prayerStart >= 0
+    ? reflection.findIndex((text, index) => index > prayerStart && (text === "Amen." || text === "Amen"))
+    : -1;
   const reflectionContent = reflection.map((text, index) => {
-    if (entry.day === 9 && text === "Today's Prayer") inDayNinePrayer = true;
-    if (inDayNinePrayer) {
-      const isPrayerEnd = text === "Amen." || text === "Amen";
-      const element = text === "Today's Prayer"
+    if (prayerStart >= 0 && index >= prayerStart && (prayerEnd < 0 || index <= prayerEnd)) {
+      const isPrayerEnd = index === prayerEnd;
+      return text === "Today's Prayer"
         ? <h2 className="journal-subheading" key={`${text}-${index}`}>{text}</h2>
         : <p className={`journal-prayer-line${isPrayerEnd ? " journal-prayer-end" : ""}`} key={`${text}-${index}`}>{restoreJournalPunctuation(text)}</p>;
-      if (isPrayerEnd) inDayNinePrayer = false;
-      return element;
     }
     return <Fragment key={`${text}-${index}`}>{text === "Before You Go" && song}{headings.has(text) ? <h2 className="journal-subheading">{restoreJournalPunctuation(text)}</h2> : <p>{restoreJournalPunctuation(text)}</p>}</Fragment>;
   });
   return <main className="journal-page">
     <JournalHeader />
-    <section className="journal-hero"><Image src={heroSrc} alt="Christmas journal artwork" fill priority sizes="100vw" /><div className="journal-hero-shade" /></section>
+    <section className="journal-hero"><Image src={heroSrc} alt="Christmas journal artwork" fill loading="eager" sizes="100vw" /><div className="journal-hero-shade" /></section>
     <div className="day-ribbon">{entry.published ? <Image src={asset(entry.day, "title-ribbon")} alt={`December ${entry.day} — ${entry.title}`} width={875} height={292} /> : <Image src={futureTitleAsset(entry.day)} alt={`December ${entry.day} — ${entry.title}`} width={2170} height={725} />}</div>
     {entry.published && scripture && <section className="journal-section scripture-section primary-scripture" aria-labelledby="primary-scripture-title"><h2 id="primary-scripture-title">The Scripture</h2><p className="scripture-ref">{scripture.reference}</p>{scripture.passage?.map((text, index) => <p className="scripture-verse" key={index}>{text.replace(/�([^�]+)�/g, "“$1”").replaceAll("�", "’")}</p>)}</section>}
     <div className="journal-layout">

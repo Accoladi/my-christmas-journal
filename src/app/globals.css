@@ -1749,6 +1749,17 @@ a:focus-visible,
   font-weight: 700;
   margin: 0 0 .3rem;
 }
+.private-note-form > label:not(.private-note-check) span {
+  color: #776b61;
+  font-size: .88em;
+  font-weight: 400;
+}
+.private-note-field-hint {
+  color: #62574d;
+  font-size: .88rem;
+  line-height: 1.4;
+  margin: -.55rem 0 .85rem;
+}
 
 .private-note-form input:not([type="checkbox"]),
 .private-note-form textarea {

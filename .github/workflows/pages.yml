@@ -28,6 +28,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build static site
+        env:
+          NEXT_PUBLIC_CONTACT_FORM_ENDPOINT: https://journal-contact-form.randall-bayne.workers.dev
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 0x4AAAAAAGoOW4nMyMhpnU5E
         run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

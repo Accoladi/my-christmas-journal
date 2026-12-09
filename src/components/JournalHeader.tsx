@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PrivateNoteLink from "@/components/PrivateNoteLink";
 
 export default function JournalHeader() {
   return (
@@ -17,6 +18,7 @@ export default function JournalHeader() {
         <Link href="/preface">Preface</Link>
         <Link className="active" href="/journal">The Journal</Link>
       </nav>
+      <PrivateNoteLink />
     </header>
   );
 }

@@ -67,7 +67,7 @@ export default function DayOnePage() {
 
   return <main className="journal-page">
     <JournalHeader />
-    <section className="journal-hero"><Image src={sitePath("/images/journal/day-1/hero.jpeg")} alt="A man praying on a mountain at sunrise" fill priority sizes="100vw" /><div className="journal-hero-shade" /></section>
+    <section className="journal-hero"><Image src={sitePath("/images/journal/day-1/hero.jpeg")} alt="A man praying on a mountain at sunrise" fill loading="eager" sizes="100vw" /><div className="journal-hero-shade" /></section>
     <div className="day-ribbon"><Image src={sitePath("/images/journal/day-1/title-ribbon.png")} alt="December 1 — God, Are You Still There?" width={875} height={292} /></div>
     {scripture && <section className="journal-section scripture-section primary-scripture" aria-labelledby="primary-scripture-title"><h2 id="primary-scripture-title">The Scripture</h2><p className="scripture-ref">{scripture.reference}</p>{scripture.passage?.map((text, i) => <p className="scripture-verse" key={i}>{text}</p>)}</section>}
     <div className="journal-layout">

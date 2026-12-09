@@ -9,6 +9,7 @@ interface Env {
 interface ContactNote {
   name: string;
   email: string;
+  phone?: string;
   message: string;
   prayer: boolean;
   conversation: boolean;
@@ -17,6 +18,84 @@ interface ContactNote {
 }
 
 const jsonHeaders = { "Content-Type": "application/json; charset=utf-8" };
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character];
+  });
+}
+
+function buildEmailHtml(note: ContactNote, senderName: string, submittedAt: string): string {
+  const safeName = escapeHtml(senderName);
+  const safeEmail = escapeHtml(note.email.trim());
+  const safePhone = escapeHtml(note.phone?.trim() ?? "");
+  const safeMessage = escapeHtml(note.message.trim()).replace(/\r?\n/g, "<br>");
+  const safeDate = escapeHtml(submittedAt);
+
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New private note</title>
+  </head>
+  <body style="margin:0;padding:24px 12px;background:#f5ecdd;color:#241b17;font-family:Georgia,'Times New Roman',serif;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#fffaf1;border:1px solid #d8bd91;border-radius:14px;overflow:hidden;">
+      <tr>
+        <td style="padding:22px 28px;background:#690b16;border-bottom:3px solid #d5a947;color:#fff7e8;">
+          <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f0d78b;">My Christmas Journal</div>
+          <div style="margin-top:7px;font-size:20px;">A private note</div>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:28px 28px 12px;">
+          <h1 style="margin:0;color:#720d1a;font-size:26px;font-weight:normal;line-height:1.25;">A private note has arrived</h1>
+          <p style="margin:9px 0 22px;color:#6d6255;font-family:Arial,sans-serif;font-size:13px;line-height:1.5;">Received ${safeDate}</p>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;">
+            <tr>
+              <td style="padding:9px 12px;border-top:1px solid #e7d8bd;color:#6d6255;width:38%;">Name</td>
+              <td style="padding:9px 12px;border-top:1px solid #e7d8bd;color:#241b17;font-weight:bold;">${safeName}</td>
+            </tr>
+            <tr>
+              <td style="padding:9px 12px;border-top:1px solid #e7d8bd;color:#6d6255;">Email</td>
+              <td style="padding:9px 12px;border-top:1px solid #e7d8bd;color:#241b17;">${safeEmail}</td>
+            </tr>
+            ${safePhone ? `<tr>
+              <td style="padding:9px 12px;border-top:1px solid #e7d8bd;color:#6d6255;">Phone</td>
+              <td style="padding:9px 12px;border-top:1px solid #e7d8bd;color:#241b17;">${safePhone}</td>
+            </tr>` : ""}
+            <tr>
+              <td style="padding:9px 12px;border-top:1px solid #e7d8bd;color:#6d6255;">Prayer request</td>
+              <td style="padding:9px 12px;border-top:1px solid #e7d8bd;color:#241b17;">${note.prayer ? "Yes" : "No"}</td>
+            </tr>
+            <tr>
+              <td style="padding:9px 12px;border-top:1px solid #e7d8bd;border-bottom:1px solid #e7d8bd;color:#6d6255;">Would like a conversation</td>
+              <td style="padding:9px 12px;border-top:1px solid #e7d8bd;border-bottom:1px solid #e7d8bd;color:#241b17;">${note.conversation ? "Yes" : "No"}</td>
+            </tr>
+          </table>
+          <div style="margin-top:22px;padding:18px 20px;background:#f8efdf;border:1px solid #e3c99a;border-radius:10px;">
+            <div style="margin-bottom:10px;color:#720d1a;font-size:17px;font-style:italic;">Their message</div>
+            <div style="font-size:16px;line-height:1.65;white-space:normal;overflow-wrap:anywhere;">${safeMessage}</div>
+          </div>
+          <p style="margin:22px 0 12px;color:#6d6255;font-family:Arial,sans-serif;font-size:13px;line-height:1.5;">Reply to this email to respond directly to ${safeName}.</p>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:15px 28px;background:#f2e6d1;border-top:1px solid #dfc9a5;color:#756858;font-family:Arial,sans-serif;font-size:12px;line-height:1.5;">
+          Sent privately through My Christmas Journal.
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+}
 
 function response(body: object, status: number, origin?: string, allowedOrigin?: string) {
   const headers = new Headers(jsonHeaders);
@@ -38,6 +117,7 @@ function validNote(value: unknown): value is ContactNote {
     typeof note.email === "string" &&
     note.email.length <= 254 &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(note.email) &&
+    (note.phone === undefined || (typeof note.phone === "string" && note.phone.length <= 32)) &&
     typeof note.message === "string" &&
     note.message.trim().length > 0 &&
     note.message.length <= 5000 &&
@@ -126,16 +206,32 @@ const contactFormWorker = {
       return response({ ok: false, error: "Please complete the security check again." }, 403, origin, allowedOrigin);
     }
 
+    const senderName = input.name
+      .trim()
+      .replace(/[\u0000-\u001f\u007f]+/g, " ")
+      .replace(/\s+/g, " ");
+    const phone = input.phone?.replace(/[\u0000-\u001f\u007f]+/g, " ").trim() ?? "";
+    const message = input.message
+      .replace(/\r\n?/g, "\n")
+      .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "")
+      .trim();
+    const submittedAt = new Date().toLocaleString("en-US", {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: "America/Los_Angeles",
+    }) + " PT";
     const textContent = [
       "A private note was sent through My Christmas Journal.",
       "",
-      `Name: ${input.name.trim()}`,
+      `Name: ${senderName}`,
       `Email: ${input.email.trim()}`,
+      ...(phone ? [`Phone: ${phone}`] : []),
       `Prayer request: ${input.prayer ? "Yes" : "No"}`,
       `Would like a conversation: ${input.conversation ? "Yes" : "No"}`,
+      `Received: ${submittedAt}`,
       "",
       "Message:",
-      input.message.trim(),
+      message,
     ].join("\n");
 
     let brevoResponse: Response;
@@ -150,8 +246,9 @@ const contactFormWorker = {
         body: JSON.stringify({
           sender: { name: "My Christmas Journal", email: env.BREVO_SENDER_EMAIL },
           to: [{ email: env.BREVO_RECIPIENT_EMAIL, name: "Randall Bayne" }],
-          replyTo: { email: input.email.trim(), name: input.name.trim() },
-          subject: "A private note from My Christmas Journal",
+          replyTo: { email: input.email.trim(), name: senderName },
+          subject: `New private note from ${senderName}`,
+          htmlContent: buildEmailHtml({ ...input, phone, message }, senderName, submittedAt),
           textContent,
           tags: ["private-note-form"],
         }),

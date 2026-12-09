@@ -62,7 +62,6 @@ export default function PrivateNotePage() {
     const container = turnstileContainer.current;
     const scriptUrl = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
     let script = document.querySelector<HTMLScriptElement>(`script[src="${scriptUrl}"]`);
-    let createdScript = false;
 
     const renderWidget = () => {
       if (cancelled || !window.turnstile || widgetId) return;
@@ -92,7 +91,6 @@ export default function PrivateNotePage() {
         script.async = true;
         script.defer = true;
         document.head.append(script);
-        createdScript = true;
       }
       script.addEventListener("load", renderWidget);
       script.addEventListener("error", () => setTurnstileError(true), { once: true });
@@ -102,7 +100,6 @@ export default function PrivateNotePage() {
       cancelled = true;
       script?.removeEventListener("load", renderWidget);
       if (widgetId) window.turnstile?.remove(widgetId);
-      if (createdScript) script?.remove();
       setTurnstileReady(false);
     };
   }, [siteKey]);
@@ -126,6 +123,7 @@ export default function PrivateNotePage() {
     const payload = {
       name: String(formData.get("name") ?? ""),
       email: String(formData.get("email") ?? ""),
+      phone: String(formData.get("phone") ?? ""),
       message: String(formData.get("message") ?? ""),
       prayer: formData.get("prayer") === "on",
       conversation: formData.get("conversation") === "on",
@@ -251,6 +249,19 @@ export default function PrivateNotePage() {
               maxLength={254}
               required
             />
+            <label htmlFor="note-phone">Phone <span>(optional)</span></label>
+            <input
+              id="note-phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              placeholder="Your phone number"
+              maxLength={32}
+              aria-describedby="note-phone-hint"
+            />
+            <p id="note-phone-hint" className="private-note-field-hint">
+              Leave your number if you’d like Randall to call you.
+            </p>
             <label htmlFor="note-message">Message</label>
             <textarea
               id="note-message"
@@ -322,7 +333,8 @@ export default function PrivateNotePage() {
           </h2>
           <p>
             Your message, your prayer request, and the circumstances you share with me
-            will be treated with the utmost respect and discretion.
+            will be treated with the utmost respect and discretion. Your note is sent
+            through Brevo, our email delivery provider, and is not stored on this website.
           </p>
           <p className={"private-note-blessing"}>Christmas blessings,</p>
           <p className={"private-note-signature"}>Randall Bayne</p>

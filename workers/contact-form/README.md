@@ -43,9 +43,7 @@ NEXT_PUBLIC_CONTACT_FORM_ENDPOINT=https://journal-contact-form.randall-bayne.wor
 NEXT_PUBLIC_TURNSTILE_SITE_KEY=your-public-site-key
 ```
 
-Restart `npm run dev` after changing the environment file. The private-note
-page remains a development-only route and is not included in the static export.
-
-The private-note page remains a development-only route and is not included in
-the static export. Before making it public, configure endpoint rate limiting
-and update the privacy statement to identify Brevo as an email processor.
+Restart `npm run dev` after changing the environment file. The GitHub Pages
+workflow builds the public form with the same endpoint and public site key.
+The private-note page uses Cloudflare Turnstile and submits directly to the
+Worker; messages are delivered by Brevo and are not stored by the site.

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import "./preface-page.css";
 import { sitePath } from "@/lib/site-path";
+import PrivateNoteLink from "@/components/PrivateNoteLink";
 
 function TreeIcon() {
   return (
@@ -36,9 +37,7 @@ export default function PrefacePage() {
           <Link href="/">Home</Link><Link href="/story">My Story</Link>
           <Link className="active" href="/preface">Preface</Link><Link href="/journal">The Journal</Link>
         </nav>
-        {/* Temporarily hidden at the author's request.
-        <Link className="header-note" href="/#note"><MailIcon /><span>Send a Private Note</span></Link>
-        */}
+        <PrivateNoteLink />
       </header>
 
       <section className="preface-hero">
@@ -77,6 +76,7 @@ export default function PrefacePage() {
           <div className="preface-journey-wrap">
             <Sprig className="sprig-left" />
             <Link className="preface-journey-button" href="/journal"><em>Begin the 25-Day Journey</em><span aria-hidden="true">⟶</span></Link>
+            <Link className="preface-journey-button" href="/private-note/">Send a Private Note</Link>
             <Sprig className="sprig-right" />
           </div>
         </div>
