@@ -136,6 +136,9 @@ export default function Home() {
             <a className="button button-primary" href="#journey">
               <BookIcon /> Begin the Journey
             </a>
+            <a className="button button-secondary" href="/private-note/">
+              <MailIcon /> Send a Private Note
+            </a>
           </div>
         </div>
       </section>
