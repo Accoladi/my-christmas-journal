@@ -18,6 +18,13 @@ test("journal data contains all 25 days", () => {
   assert.deepEqual(days.map((entry) => entry.day), Array.from({ length: 25 }, (_, index) => index + 1));
   assert.equal(days.filter((entry) => entry.published).length, 10);
   assert.ok(days.slice(0, 10).every((entry) => entry.lyrics.length > 5));
+  for (const entry of days.filter((entry) => entry.published)) {
+    assert.ok(entry.songAudio, `Missing recording for Day ${entry.day}`);
+    assert.ok(
+      existsSync(new URL(`public/images/journal/days/songs/${encodeURIComponent(entry.songAudio)}`, root)),
+      `Missing recording file for Day ${entry.day}`,
+    );
+  }
   assert.ok(days.slice(10).every((entry) => entry.published === false));
 });
 

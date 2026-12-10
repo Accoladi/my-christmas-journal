@@ -792,6 +792,12 @@ a:focus-visible,
 .journal-layout { border-bottom: 1px solid #d7bd96; display: block; margin: 0 auto; max-width: 900px; padding: 1rem clamp(1.25rem, 5vw, 3.25rem) 3rem; }
 .journal-article { border: 0 !important; box-shadow: none; min-width: 0; padding: 0 !important; }
 .journal-article p { font-family: Georgia, serif; font-size: 1.12rem; line-height: 1.8; margin: 0 0 1.25rem; }
+/* shortcut: Day 10 styling follows its paragraph order; move it to structured data if that order changes. */
+.day-ten-article > p:first-child { font-weight: 700; }
+.day-ten-article > p:nth-child(2), .day-ten-article > p:nth-child(3) { font-style: italic; }
+.day-ten-article > p:nth-child(4) { margin-top: 2rem; }
+.day-ten-article > p:is(:nth-child(36), :nth-child(68), :nth-child(120), :nth-child(160)) { margin-top: 3rem; }
+.day-ten-article > p:is(:nth-child(166), :nth-child(168), :nth-child(170)) { font-style: italic; white-space: pre-line; }
 .journal-article p.journal-prayer-line { line-height: 1.65; margin-bottom: .4rem; }
 .journal-article p.journal-prayer-end { margin-bottom: 1.25rem; }
 .journal-song { margin: 2.5rem 0; max-width: 42rem; padding: clamp(1rem, 3vw, 1.5rem); width: min(100%, 42rem); }
@@ -800,6 +806,7 @@ a:focus-visible,
 .journal-article .drop-cap:first-letter { color: inherit; float: none; font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; margin: 0; }
 .journal-section { border-top: 0; margin: 0 auto 1.4rem; padding: 0; }
 .journal-subheading { color: var(--burgundy); font-family: Georgia, serif; font-size: clamp(1.35rem, 2.2vw, 1.7rem); font-style: italic; font-weight: 700; line-height: 1.25; margin: 1.7rem 0 .75rem; }
+.day-ten-article .journal-subheading { color: #a76d1e; margin-top: 3rem; }
 .primary-scripture { background: linear-gradient(135deg, #fff8ec, #f6e6cd); border: 1px solid #e5c795; border-radius: .8rem; box-shadow: 0 4px 14px rgb(84 45 14 / 10%); margin: 1rem auto 1.1rem; max-width: 50rem; padding: 1.2rem clamp(1rem, 3vw, 1.75rem); text-align: center; }
 .primary-scripture h2 { color: var(--burgundy); font-family: Georgia, serif; font-size: clamp(1.45rem, 2.4vw, 1.9rem); font-style: italic; font-weight: 400; margin: 0 0 .35rem; }
 .primary-scripture .scripture-ref { margin: 0 0 .6rem !important; }
