@@ -23,6 +23,7 @@ function asset(day: number, kind: "hero" | "portrait" | "song-banner" | "title-r
   if (day === 5 && kind === "portrait") return sitePath("/images/journal/days/5/song_cover.png");
   if (day === 7 && kind === "portrait") return sitePath("/images/journal/days/7/hero.jpeg");
   if (day === 9 && kind === "portrait") return sitePath("/images/journal/days/9/song-cover.png");
+  if (day === 10 && kind === "portrait") return sitePath("/images/journal/days/10/song-cover.png");
   const heroExt = [2, 3, 4, 8].includes(day) ? "png" : "jpeg";
   const portraitExt = day === 10 ? "jpeg" : "png";
   const ext = kind === "hero" ? heroExt : kind === "portrait" ? portraitExt : "png";
@@ -74,17 +75,19 @@ export default function PublishedDayPage({ entry }: { entry: JournalDay }) {
   const heroSrc = entry.published ? asset(entry.day, "hero") : asset(1, "hero");
   const headings = new Set(reflectionHeadings[entry.day] ?? []);
   const scripture = primaryScriptures[entry.day];
-  const containSongCover = entry.day === 3 || entry.day === 4 || entry.day === 5 || entry.day === 9;
+  const containSongCover = entry.day === 3 || entry.day === 4 || entry.day === 5 || entry.day === 9 || entry.day === 10;
   const song = entry.song ? <section className="resource-card song-card journal-song" aria-label={`Song: ${entry.song}`}><p className="song-invitation-title">{entry.song}</p>{entry.day > 5 && <p className="song-invitation-copy">Listen to today&apos;s original song and follow along with the lyrics.</p>}<button ref={lyricsTriggerRef} className="song-open-button" type="button" onClick={() => setLyricsOpen(true)}><Icon name="music" /> Listen to the song</button></section> : null;
-  const prayerStart = entry.day === 9 ? reflection.indexOf("Today's Prayer") : -1;
+  const prayerStart = entry.day === 9
+    ? reflection.indexOf("Today's Prayer")
+    : entry.day === 10 ? reflection.indexOf("Today’s Prayer") : -1;
   const prayerEnd = prayerStart >= 0
     ? reflection.findIndex((text, index) => index > prayerStart && (text === "Amen." || text === "Amen"))
     : -1;
   const reflectionContent = reflection.map((text, index) => {
     if (prayerStart >= 0 && index >= prayerStart && (prayerEnd < 0 || index <= prayerEnd)) {
       const isPrayerEnd = index === prayerEnd;
-      return text === "Today's Prayer"
-        ? <h2 className="journal-subheading" key={`${text}-${index}`}>{text}</h2>
+      return text === "Today's Prayer" || text === "Today’s Prayer"
+        ? <h2 className="journal-subheading" key={`${text}-${index}`}>{restoreJournalPunctuation(text)}</h2>
         : <p className={`journal-prayer-line${isPrayerEnd ? " journal-prayer-end" : ""}`} key={`${text}-${index}`}>{restoreJournalPunctuation(text)}</p>;
     }
     return <Fragment key={`${text}-${index}`}>{text === "Before You Go" && song}{headings.has(text) ? <h2 className="journal-subheading">{restoreJournalPunctuation(text)}</h2> : <p>{restoreJournalPunctuation(text)}</p>}</Fragment>;

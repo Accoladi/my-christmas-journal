@@ -192,20 +192,15 @@ export default function PrivateNotePage() {
             <span>— Galatians 6:2</span>
           </p>
           <HollyDivider />
-          <p className={"private-note-welcome"}>
-            Christmas can be a season of extraordinary joy.
-            <br className={"private-note-desktop-break"} /> But it can also be a season
-            when the burdens we carry seem particularly heavy.
+          <p className={"private-note-welcome"}>Christmas can be a season of extraordinary joy.</p>
+          <p className={"private-note-welcome private-note-welcome-second"}>
+            But it can also be a season when the burdens we carry seem particularly heavy.
           </p>
         </section>
 
         <div className={"private-note-columns"}>
           <section className={"private-note-letter"} aria-label="A personal invitation">
-            <h2>
-              Whatever brings you to this page, I want you to feel welcome to reach out
-              to me.
-            </h2>
-            <p>
+            <p className="private-note-letter-welcome">
               Perhaps something you have read or heard on MyChristmasJournal.com has
               touched something deeply personal in your life.
             </p>
@@ -218,6 +213,10 @@ export default function PrivateNotePage() {
               taken you.
             </p>
             <p>Perhaps you simply need someone to listen.</p>
+            <p className="private-note-letter-invitation">
+              Whatever brings you to this page, I want you to feel welcome to reach out
+              to me.
+            </p>
             <p>If you would like me to pray for you, it would be my privilege.</p>
             <p>
               If you would like to share something that is on your heart, I would be
@@ -332,10 +331,35 @@ export default function PrivateNotePage() {
             <span />
           </h2>
           <p>
-            Your message, your prayer request, and the circumstances you share with me
-            will be treated with the utmost respect and discretion. Your note is sent
-            through Brevo, our email delivery provider, and is not stored on this website.
+            I recognize the trust you place in me when you share something personal.
           </p>
+          <p>
+            Your message, your prayer request, and the circumstances you share with me
+            will be treated with the utmost respect and discretion.
+          </p>
+          <p>
+            I will not publish, distribute, or voluntarily share your correspondence with
+            anyone else. What you share with me will remain private between us, except
+            where disclosure is legally required or necessary to protect someone from
+            serious harm.
+          </p>
+          <p>
+            Your note is sent through Brevo, our email delivery provider, and is not
+            stored on this website.
+          </p>
+          <p>Christmas is the celebration of a God who chose to come near.</p>
+          <p className="private-note-emmanuel">Emmanuel.<br />God with us.</p>
+          <p>
+            He came into a world filled with hurting, frightened, lonely, and uncertain
+            people to remind them that they had not been forgotten.
+          </p>
+          <p>And neither have you.</p>
+          <p>
+            Perhaps one of the most meaningful gifts we can give one another this
+            Christmas is the willingness to listen, to pray, and to help carry a burden
+            that someone has been carrying alone.
+          </p>
+          <p>It would be my privilege to help carry yours.</p>
           <p className={"private-note-blessing"}>Christmas blessings,</p>
           <p className={"private-note-signature"}>Randall Bayne</p>
         </footer>

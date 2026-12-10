@@ -1577,7 +1577,7 @@ a:focus-visible,
   .preface-journey-button { font-size: 1rem; min-height: 3.6rem; padding-inline: 1.2rem; }
 }
 
-/* Private note preview (development route only) */
+/* Private note page */
 .private-note-page {
   background: #f8edda;
   color: #241a15;
@@ -1651,7 +1651,7 @@ a:focus-visible,
   isolation: isolate;
   min-height: calc(100vh - 4.2rem);
   overflow: hidden;
-  padding: clamp(1.9rem, 3vw, 2.7rem) clamp(1.25rem, 7vw, 6rem) 2rem;
+  padding: clamp(2rem, 4vw, 4rem) clamp(1.25rem, 5vw, 6rem) 3rem;
   position: relative;
 }
 
@@ -1671,7 +1671,7 @@ a:focus-visible,
 
 .private-note-intro {
   margin: 0 auto;
-  max-width: 65rem;
+  max-width: 78rem;
   text-align: center;
 }
 
@@ -1713,26 +1713,30 @@ a:focus-visible,
   font-size: clamp(1.08rem, 2vw, 1.48rem);
   font-weight: 600;
   line-height: 1.45;
-  margin: .8rem auto 2rem;
-  max-width: 58rem;
+  margin: .8rem auto 0;
+  max-width: 68rem;
 }
+.private-note-welcome-second { margin: 0 auto 2rem; }
 
 .private-note-columns {
   align-items: start;
   display: grid;
   gap: clamp(2rem, 5vw, 4rem);
-  grid-template-columns: minmax(0, .88fr) minmax(25rem, 1fr);
+  grid-template-columns: minmax(0, .95fr) minmax(28rem, 1fr);
   margin: 0 auto;
-  max-width: 65rem;
+  max-width: 82rem;
 }
 
-.private-note-letter h2 {
+.private-note-letter-welcome,
+.private-note-letter-invitation {
   color: #143b2d;
   font-size: clamp(1.12rem, 2vw, 1.5rem);
   font-style: italic;
-  line-height: 1.35;
+  font-weight: 700;
+  line-height: 1.4;
   margin: 0 0 1.1rem;
 }
+.private-note-letter-invitation { margin-top: 1.15rem; }
 
 .private-note-letter p {
   font-size: clamp(1rem, 1.55vw, 1.22rem);
@@ -1829,7 +1833,7 @@ a:focus-visible,
 
 .private-note-privacy {
   margin: 1.2rem auto 0;
-  max-width: 48rem;
+  max-width: 68rem;
   position: relative;
   text-align: center;
   z-index: 0;
@@ -1849,7 +1853,8 @@ a:focus-visible,
 
 .private-note-privacy h2 span { background: linear-gradient(90deg, transparent, #bd8b39); flex: 1; height: 1px; }
 .private-note-privacy h2 span:last-child { transform: scaleX(-1); }
-.private-note-privacy > p:not(.private-note-blessing, .private-note-signature) { font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.45; margin: 0 auto; }
+.private-note-privacy > p:not(.private-note-blessing, .private-note-signature) { font-size: clamp(1rem, 1.45vw, 1.18rem); line-height: 1.55; margin: 0 auto .8rem; }
+.private-note-emmanuel { color: #163b2d; font-style: italic; font-weight: 700; }
 .private-note-blessing { color: #5d111a; font-size: 1.15rem; margin: 1.6rem 0 .15rem; }
 .private-note-signature { color: #58111a; font-family: "Segoe Script", "Brush Script MT", cursive; font-size: clamp(2.4rem, 5vw, 3.4rem); font-style: italic; margin: 0; transform: rotate(-3deg); }
 
@@ -1857,7 +1862,11 @@ a:focus-visible,
   .private-note-header { align-items: flex-start; flex-wrap: wrap; gap: .35rem 1rem; padding-block: .5rem; }
   .private-note-nav { justify-content: flex-start; overflow-x: auto; order: 2; width: 100%; }
   .private-note-nav a { padding-block: .45rem .6rem; }
-  .private-note-columns { gap: 1.5rem; grid-template-columns: minmax(0, .85fr) minmax(21rem, 1fr); }
+}
+
+@media (max-width: 1000px) {
+  .private-note-columns { gap: 1.75rem; grid-template-columns: 1fr; max-width: 44rem; }
+  .private-note-privacy { max-width: 44rem; }
 }
 
 @media (max-width: 800px) {
@@ -1866,7 +1875,7 @@ a:focus-visible,
   .private-note-intro h1 { font-size: clamp(2.1rem, 9vw, 3rem); }
   .private-note-welcome { margin-bottom: 1.5rem; }
   .private-note-desktop-break { display: none; }
-  .private-note-columns { grid-template-columns: 1fr; max-width: 37rem; }
+  .private-note-columns { max-width: 44rem; }
   .private-note-letter p { font-size: 1.08rem; }
   .private-note-form { padding: 1.2rem; }
   .private-note-privacy { margin-top: 1.8rem; }
