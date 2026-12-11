@@ -18,7 +18,16 @@ const heroExtensions: Record<number, string> = {
   8: "png",
   9: "jpeg",
   10: "jpeg",
+  11: "png",
+  12: "png",
+  13: "png",
+  14: "png",
 };
+
+function getCardImage(day: number) {
+  if (day === 15) return sitePath("/images/journal/day-1/hero.jpeg");
+  return sitePath(`/images/journal/days/${day}/hero.${heroExtensions[day]}`);
+}
 
 function LockIcon() {
   return (
@@ -59,7 +68,7 @@ export default function JournalDayGrid() {
             key={entry.day}
           >
             <Image
-              src={sitePath(`/images/journal/days/${entry.day}/hero.${heroExtensions[entry.day]}`)}
+              src={getCardImage(entry.day)}
               alt=""
               fill
               sizes="(max-width: 560px) 44vw, (max-width: 850px) 30vw, (max-width: 1400px) 20vw, 260px"

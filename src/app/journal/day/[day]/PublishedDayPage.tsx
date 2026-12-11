@@ -3,10 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
-import type { JournalDay } from "@/data/journal";
+import { journalDays, type JournalDay } from "@/data/journal";
 import { dayReflections } from "@/data/reflections";
 import { reflectionHeadings } from "@/data/reflection-headings";
 import { primaryScriptures } from "@/data/primary-scriptures";
+import { dayReflections11To15, reflectionHeadings11To15, primaryScriptures11To15 } from "@/data/journal-content-11-15";
 import { restoreJournalPunctuation } from "@/lib/journal-text";
 import JournalHeader from "@/components/JournalHeader";
 import { sitePath } from "@/lib/site-path";
@@ -16,6 +17,11 @@ function audioAsset(filename: string) {
 }
 
 function asset(day: number, kind: "hero" | "portrait" | "song-banner" | "title-ribbon") {
+  if (day >= 11 && day <= 15) {
+    const entry = journalDays.find((item) => item.day === day);
+    const filename = kind === "song-banner" ? entry?.songBanner : entry?.[kind === "title-ribbon" ? "titleRibbon" : kind];
+    if (filename) return sitePath(filename.startsWith("/") ? filename : `/images/journal/days/${day}/${filename}`);
+  }
   if (day === 1) return sitePath(`/images/journal/day-1/${kind === "hero" ? "hero.jpeg" : kind === "portrait" ? "portrait.png" : `${kind}.png`}`);
   if (day === 2 && kind === "portrait") return sitePath("/images/journal/days/2/song-cover.png");
   if (day === 3 && kind === "portrait") return sitePath("/images/journal/days/3/song_cover.png");
@@ -71,22 +77,20 @@ export default function PublishedDayPage({ entry }: { entry: JournalDay }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [lyricsOpen]);
   const next = entry.day < 25 ? entry.day + 1 : null;
-  const reflection = dayReflections[entry.day] ?? [];
+  const reflection = dayReflections[entry.day] ?? dayReflections11To15[entry.day] ?? [];
   const heroSrc = entry.published ? asset(entry.day, "hero") : asset(1, "hero");
-  const headings = new Set(reflectionHeadings[entry.day] ?? []);
-  const scripture = primaryScriptures[entry.day];
-  const containSongCover = entry.day === 3 || entry.day === 4 || entry.day === 5 || entry.day === 9 || entry.day === 10;
+  const headings = new Set(reflectionHeadings[entry.day] ?? reflectionHeadings11To15[entry.day] ?? []);
+  const scripture = primaryScriptures[entry.day] ?? primaryScriptures11To15[entry.day];
+  const containSongCover = entry.day === 3 || entry.day === 4 || entry.day === 5 || entry.day === 9 || entry.day === 10 || (entry.day >= 11 && entry.day <= 15);
   const song = entry.song ? <section className="resource-card song-card journal-song" aria-label={`Song: ${entry.song}`}><p className="song-invitation-title">{entry.song}</p>{entry.day > 5 && <p className="song-invitation-copy">Listen to today&apos;s original song and follow along with the lyrics.</p>}<button ref={lyricsTriggerRef} className="song-open-button" type="button" onClick={() => setLyricsOpen(true)}><Icon name="music" /> Listen to the song</button></section> : null;
-  const prayerStart = entry.day === 9
-    ? reflection.indexOf("Today's Prayer")
-    : entry.day === 10 ? reflection.indexOf("Today’s Prayer") : -1;
+  const prayerStart = reflection.findIndex((text) => /^Today(?:'|’|�)s Prayer$/.test(text));
   const prayerEnd = prayerStart >= 0
     ? reflection.findIndex((text, index) => index > prayerStart && (text === "Amen." || text === "Amen"))
     : -1;
   const reflectionContent = reflection.map((text, index) => {
     if (prayerStart >= 0 && index >= prayerStart && (prayerEnd < 0 || index <= prayerEnd)) {
       const isPrayerEnd = index === prayerEnd;
-      return text === "Today's Prayer" || text === "Today’s Prayer"
+      return index === prayerStart
         ? <h2 className="journal-subheading" key={`${text}-${index}`}>{restoreJournalPunctuation(text)}</h2>
         : <p className={`journal-prayer-line${isPrayerEnd ? " journal-prayer-end" : ""}`} key={`${text}-${index}`}>{restoreJournalPunctuation(text)}</p>;
     }

@@ -1,3 +1,5 @@
+import { dayLyrics11To15 } from "./journal-content-11-15";
+
 export type JournalDay = { day: number; title: string; scripture: string; song: string; songAudio?: string; hero?: string; portrait?: string; songBanner?: string; titleRibbon?: string; lyrics: string[]; published: boolean; };
 
 export const journalDays: JournalDay[] = [
@@ -418,8 +420,11 @@ export const journalDays: JournalDay[] = [
     "scripture": "John 11:33–35",
     "song": "The Day That Jesus Wept",
     "songAudio": "# The Day That Jesus Wept.mp3",
-    "lyrics": [],
-    "published": false
+    "hero": "hero.png",
+    "portrait": "song-cover.png",
+    "titleRibbon": "title-ribbon.png",
+    "lyrics": dayLyrics11To15[11],
+    "published": true
   },
   {
     "day": 12,
@@ -427,8 +432,11 @@ export const journalDays: JournalDay[] = [
     "scripture": "Isaiah 53:3",
     "song": "You Stayed",
     "songAudio": "You Stayed.mp3",
-    "lyrics": [],
-    "published": false
+    "hero": "hero.png",
+    "portrait": "song-cover.png",
+    "titleRibbon": "title-ribbon.png",
+    "lyrics": dayLyrics11To15[12],
+    "published": true
   },
   {
     "day": 13,
@@ -436,24 +444,33 @@ export const journalDays: JournalDay[] = [
     "scripture": "Matthew 1:23",
     "song": "Closer Than I Ever Knew",
     "songAudio": "Closer Than I Ever Knew.mp3",
-    "lyrics": [],
-    "published": false
+    "hero": "hero.png",
+    "portrait": "song-cover.png",
+    "titleRibbon": "title-ribbon.png",
+    "lyrics": dayLyrics11To15[13],
+    "published": true
   },
   {
     "day": 14,
     "title": "I Never Thought Good News Was for Me",
     "scripture": "Luke 2:8–11",
-    "song": "",
-    "lyrics": [],
-    "published": false
+    "song": "Even for Someone Like Me",
+    "hero": "hero.png",
+    "portrait": "song-cover.png",
+    "titleRibbon": "title-ribbon.png",
+    "lyrics": dayLyrics11To15[14],
+    "published": true
   },
   {
     "day": 15,
     "title": "When You Think Your Day Has Come and Gone",
     "scripture": "Galatians 4:4–5",
-    "song": "",
-    "lyrics": [],
-    "published": false
+    "song": "In the Fullness of Time",
+    "hero": "/images/journal/day-1/hero.jpeg",
+    "portrait": "/images/journal/day-1/hero.jpeg",
+    "titleRibbon": "title-ribbon.png",
+    "lyrics": dayLyrics11To15[15],
+    "published": true
   },
   {
     "day": 16,
