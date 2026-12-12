@@ -459,7 +459,7 @@ export const journalDays: JournalDay[] = [
     "portrait": "song-cover.png",
     "titleRibbon": "title-ribbon.png",
     "lyrics": dayLyrics11To15[14],
-    "published": false
+    "published": true
   },
   {
     "day": 15,
