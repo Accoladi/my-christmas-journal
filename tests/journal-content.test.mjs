@@ -8,7 +8,7 @@ const parseExport = (path, exportName) => {
   const source = path === "src/data/journal.ts"
     ? read(path).replace(/dayLyrics11To15\[(\d+)\]/g, (_, day) =>
         JSON.stringify(parseExport("src/data/journal-content-11-15.ts", "dayLyrics11To15")[day]),
-      )
+      ).replace(/dayLyrics16/g, () => JSON.stringify(parseExport("src/data/journal-content-16.ts", "dayLyrics16")))
     : read(path);
   const declaration = source.indexOf(`export const ${exportName}`);
   const start = source.indexOf("= ", declaration) + 2;
@@ -20,8 +20,8 @@ test("journal data contains all 25 days", () => {
   const days = parseExport("src/data/journal.ts", "journalDays");
   assert.equal(days.length, 25);
   assert.deepEqual(days.map((entry) => entry.day), Array.from({ length: 25 }, (_, index) => index + 1));
-  assert.equal(days.filter((entry) => entry.published).length, 14);
-  assert.ok(days.slice(0, 14).every((entry) => entry.lyrics.length > 5));
+  assert.equal(days.filter((entry) => entry.published).length, 16);
+  assert.ok(days.slice(0, 16).every((entry) => entry.lyrics.length > 5));
   for (const entry of days.filter((entry) => entry.published)) {
     assert.ok(entry.songAudio, `Missing recording for Day ${entry.day}`);
     assert.ok(
@@ -29,7 +29,7 @@ test("journal data contains all 25 days", () => {
       `Missing recording file for Day ${entry.day}`,
     );
   }
-  assert.ok(days.slice(14).every((entry) => entry.published === false));
+  assert.ok(days.slice(16).every((entry) => entry.published === false));
 });
 
 test("complete reflection data exists for Days 2–13", () => {
@@ -42,6 +42,9 @@ test("complete reflection data exists for Days 2–13", () => {
   for (const day of [11, 12, 13]) {
     assert.ok(newReflections[day]?.length > 20, `Missing reflection data for Day ${day}`);
   }
+  const day16 = parseExport("src/data/journal-content-16.ts", "dayReflection16");
+  assert.ok(day16.length > 200, "Day 16 reflection is unexpectedly short");
+  assert.ok(day16.includes("Today's Prayer") && day16.includes("Before You Go"));
 });
 
 test("journal routes and artwork exist", () => {

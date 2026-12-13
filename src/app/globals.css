@@ -801,6 +801,8 @@ a:focus-visible,
 .day-ten-article > p:is(:nth-child(166), :nth-child(168), :nth-child(170)) { font-style: italic; white-space: pre-line; }
 /* shortcut: Day 13 section gaps follow paragraph order, use structured sections if the copy changes. */
 .day-thirteen-article > p:is(:nth-of-type(35), :nth-of-type(83), :nth-of-type(100), :nth-of-type(143), :nth-of-type(177), :nth-of-type(204), :nth-of-type(226), :nth-of-type(261)) { margin-top: 3rem; }
+/* shortcut: Day 16 section gaps follow paragraph order, use structured sections if the copy changes. */
+.day-sixteen-article > p:is(:nth-of-type(14), :nth-of-type(27), :nth-of-type(39), :nth-of-type(56), :nth-of-type(62), :nth-of-type(75), :nth-of-type(104), :nth-of-type(119), :nth-of-type(135), :nth-of-type(150), :nth-of-type(168), :nth-of-type(191), :nth-of-type(215)) { margin-top: 3rem; }
 .journal-article p.journal-prayer-line { line-height: 1.65; margin-bottom: .4rem; }
 .journal-article p.journal-prayer-end { margin-bottom: 1.25rem; }
 .journal-song { margin: 2.5rem 0; max-width: 42rem; padding: clamp(1rem, 3vw, 1.5rem); width: min(100%, 42rem); }

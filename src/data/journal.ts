@@ -1,4 +1,5 @@
 import { dayLyrics11To15 } from "./journal-content-11-15";
+import { dayLyrics16 } from "./journal-content-16";
 
 export type JournalDay = { day: number; title: string; scripture: string; song: string; songAudio?: string; hero?: string; portrait?: string; songBanner?: string; titleRibbon?: string; lyrics: string[]; published: boolean; };
 
@@ -467,19 +468,24 @@ export const journalDays: JournalDay[] = [
     "title": "When You Think Your Day Has Come and Gone",
     "scripture": "Galatians 4:4–5",
     "song": "In the Fullness of Time",
+    "songAudio": "In the Fullness of Time-2.mp3",
     "hero": "/images/journal/day-1/hero.jpeg",
     "portrait": "/images/journal/day-1/hero.jpeg",
     "titleRibbon": "title-ribbon.png",
     "lyrics": dayLyrics11To15[15],
-    "published": false
+    "published": true
   },
   {
     "day": 16,
     "title": "Why Would God Come Here?",
     "scripture": "John 1:14",
-    "song": "",
-    "lyrics": [],
-    "published": false
+    "song": "He Came All the Way to Me",
+    "songAudio": "He Came All the Way to Me.mp3",
+    "hero": "/images/journal/day-1/hero.jpeg",
+    "portrait": "/images/journal/day-1/hero.jpeg",
+    "titleRibbon": "/images/journal/future/day-16-title.png",
+    "lyrics": dayLyrics16,
+    "published": true
   },
   {
     "day": 17,

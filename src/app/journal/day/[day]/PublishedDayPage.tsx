@@ -8,6 +8,7 @@ import { dayReflections } from "@/data/reflections";
 import { reflectionHeadings } from "@/data/reflection-headings";
 import { primaryScriptures } from "@/data/primary-scriptures";
 import { dayReflections11To15, reflectionHeadings11To15, primaryScriptures11To15 } from "@/data/journal-content-11-15";
+import { dayReflection16, reflectionHeadings16, primaryScripture16 } from "@/data/journal-content-16";
 import { restoreJournalPunctuation } from "@/lib/journal-text";
 import JournalHeader from "@/components/JournalHeader";
 import { sitePath } from "@/lib/site-path";
@@ -17,7 +18,7 @@ function audioAsset(filename: string) {
 }
 
 function asset(day: number, kind: "hero" | "portrait" | "song-banner" | "title-ribbon") {
-  if (day >= 11 && day <= 15) {
+  if (day >= 11 && day <= 16) {
     const entry = journalDays.find((item) => item.day === day);
     const filename = kind === "song-banner" ? entry?.songBanner : entry?.[kind === "title-ribbon" ? "titleRibbon" : kind];
     if (filename) return sitePath(filename.startsWith("/") ? filename : `/images/journal/days/${day}/${filename}`);
@@ -77,11 +78,11 @@ export default function PublishedDayPage({ entry }: { entry: JournalDay }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [lyricsOpen]);
   const next = entry.day < 25 ? entry.day + 1 : null;
-  const reflection = dayReflections[entry.day] ?? dayReflections11To15[entry.day] ?? [];
+  const reflection = dayReflections[entry.day] ?? dayReflections11To15[entry.day] ?? (entry.day === 16 ? dayReflection16 : []);
   const heroSrc = entry.published ? asset(entry.day, "hero") : asset(1, "hero");
-  const headings = new Set(reflectionHeadings[entry.day] ?? reflectionHeadings11To15[entry.day] ?? []);
-  const scripture = primaryScriptures[entry.day] ?? primaryScriptures11To15[entry.day];
-  const containSongCover = entry.day === 3 || entry.day === 4 || entry.day === 5 || entry.day === 9 || entry.day === 10 || (entry.day >= 11 && entry.day <= 15);
+  const headings = new Set(reflectionHeadings[entry.day] ?? reflectionHeadings11To15[entry.day] ?? (entry.day === 16 ? reflectionHeadings16 : []));
+  const scripture = primaryScriptures[entry.day] ?? primaryScriptures11To15[entry.day] ?? (entry.day === 16 ? primaryScripture16 : undefined);
+  const containSongCover = entry.day === 3 || entry.day === 4 || entry.day === 5 || entry.day === 9 || entry.day === 10 || (entry.day >= 11 && entry.day <= 16);
   const song = entry.song ? <section className="resource-card song-card journal-song" aria-label={`Song: ${entry.song}`}><p className="song-invitation-title">{entry.song}</p>{entry.day > 5 && <p className="song-invitation-copy">Listen to today&apos;s original song and follow along with the lyrics.</p>}<button ref={lyricsTriggerRef} className="song-open-button" type="button" onClick={() => setLyricsOpen(true)}><Icon name="music" /> Listen to the song</button></section> : null;
   const prayerStart = reflection.findIndex((text) => /^Today(?:'|’|�)s Prayer$/.test(text));
   const prayerEnd = prayerStart >= 0
@@ -102,7 +103,7 @@ export default function PublishedDayPage({ entry }: { entry: JournalDay }) {
     <div className="day-ribbon">{entry.published ? <Image src={asset(entry.day, "title-ribbon")} alt={`December ${entry.day} — ${entry.title}`} width={875} height={292} /> : <Image src={futureTitleAsset(entry.day)} alt={`December ${entry.day} — ${entry.title}`} width={2170} height={725} />}</div>
     {entry.published && scripture && <section className="journal-section scripture-section primary-scripture" aria-labelledby="primary-scripture-title"><h2 id="primary-scripture-title">The Scripture</h2><p className="scripture-ref">{scripture.reference}</p>{scripture.passage?.map((text, index) => <p className="scripture-verse" key={index}>{text.replace(/�([^�]+)�/g, "“$1”").replaceAll("�", "’")}</p>)}</section>}
     <div className="journal-layout">
-      <article className={`journal-article${entry.day === 10 ? " day-ten-article" : entry.day === 13 ? " day-thirteen-article" : ""}`}>{entry.published ? <>{reflectionContent}{!reflection.includes("Before You Go") && song}</> : <p>This journal entry is being prepared for publication.</p>}</article>
+      <article className={`journal-article${entry.day === 10 ? " day-ten-article" : entry.day === 13 ? " day-thirteen-article" : entry.day === 16 ? " day-sixteen-article" : ""}`}>{entry.published ? <>{reflectionContent}{!reflection.includes("Before You Go") && song}</> : <p>This journal entry is being prepared for publication.</p>}</article>
     </div>
     <footer className="journal-footer"><Link className="day-nav previous" href={`/journal/day/${entry.day - 1}`}><span>←</span> Previous Day</Link><div className="day-progress"><Icon name="book" /><strong>Day {entry.day} of 25</strong><div aria-label={`Day ${entry.day} selected`} className="progress-dots">{Array.from({ length: 25 }, (_, i) => <span className={i === entry.day - 1 ? "selected" : ""} key={i} />)}</div></div>{next ? <Link className="day-nav next" href={`/journal/day/${next}`}>Next Day: December {next} <span>→</span></Link> : <span className="day-nav next">The End <span>✦</span></span>}</footer>
     {lyricsOpen && <div className="lyrics-backdrop song-dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLyricsOpen(false); }}><section ref={lyricsModalRef} className="lyrics-modal song-dialog" role="dialog" aria-modal="true" aria-labelledby="lyrics-title"><button ref={lyricsCloseRef} className="lyrics-close song-dialog-close" onClick={() => setLyricsOpen(false)} aria-label="Close song and lyrics"><Icon name="close" /></button><section className={`song-dialog-art${containSongCover ? " song-dialog-art-contained" : ""}`} aria-label={`${entry.song} album artwork`} style={containSongCover ? { background: "#170e0b" } : undefined}><Image src={asset(entry.day, "portrait")} alt={`${entry.song} — journal artwork`} fill sizes="(max-width: 700px) 92vw, 42vw" priority style={containSongCover ? { objectFit: "contain", zIndex: 1 } : undefined} /><div className="song-dialog-playback" style={containSongCover ? { zIndex: 2 } : undefined}>{entry.songAudio ? <audio controls preload="metadata" src={audioAsset(entry.songAudio)} aria-label={`Play ${entry.song}`}>Your browser does not support audio playback.</audio> : <p className="song-recording-unavailable">The recording is not available yet.</p>}</div></section><section className="song-dialog-lyrics" aria-label="Complete song lyrics"><h2 id="lyrics-title">{entry.song}</h2>{entry.lyrics.slice(1).map((text, index) => text.startsWith("[") ? <h3 key={`${text}-${index}`}>{text.replace(/[\[\]]/g, "")}</h3> : <p key={`${text}-${index}`}>{text.replace(/�([^�]+)�/g, "“$1”").replaceAll("�", "’").replace(/([,.;:!?])(?=[A-Z“])/g, "$1 ")}</p>)}</section></section></div>}
