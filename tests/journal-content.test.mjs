@@ -20,8 +20,8 @@ test("journal data contains all 25 days", () => {
   const days = parseExport("src/data/journal.ts", "journalDays");
   assert.equal(days.length, 25);
   assert.deepEqual(days.map((entry) => entry.day), Array.from({ length: 25 }, (_, index) => index + 1));
-  assert.equal(days.filter((entry) => entry.published).length, 13);
-  assert.ok(days.slice(0, 13).every((entry) => entry.lyrics.length > 5));
+  assert.equal(days.filter((entry) => entry.published).length, 14);
+  assert.ok(days.slice(0, 14).every((entry) => entry.lyrics.length > 5));
   for (const entry of days.filter((entry) => entry.published)) {
     assert.ok(entry.songAudio, `Missing recording for Day ${entry.day}`);
     assert.ok(
@@ -29,7 +29,7 @@ test("journal data contains all 25 days", () => {
       `Missing recording file for Day ${entry.day}`,
     );
   }
-  assert.ok(days.slice(13).every((entry) => entry.published === false));
+  assert.ok(days.slice(14).every((entry) => entry.published === false));
 });
 
 test("complete reflection data exists for Days 2–13", () => {

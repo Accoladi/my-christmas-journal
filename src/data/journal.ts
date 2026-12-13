@@ -455,6 +455,7 @@ export const journalDays: JournalDay[] = [
     "title": "I Never Thought Good News Was for Me",
     "scripture": "Luke 2:8–11",
     "song": "Even for Someone Like Me",
+    "songAudio": "Even for Someone Like Me.mp3",
     "hero": "hero.png",
     "portrait": "song-cover.png",
     "titleRibbon": "title-ribbon.png",
