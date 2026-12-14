@@ -803,6 +803,8 @@ a:focus-visible,
 .day-thirteen-article > p:is(:nth-of-type(35), :nth-of-type(83), :nth-of-type(100), :nth-of-type(143), :nth-of-type(177), :nth-of-type(204), :nth-of-type(226), :nth-of-type(261)) { margin-top: 3rem; }
 /* shortcut: Day 14 section gaps follow paragraph order, use structured sections if the copy changes. */
 .day-fourteen-article > p:is(:nth-of-type(31), :nth-of-type(56), :nth-of-type(107), :nth-of-type(127), :nth-of-type(142), :nth-of-type(161), :nth-of-type(188)) { margin-top: 3rem; }
+/* shortcut: Day 15 section gaps follow paragraph order, use structured sections if the copy changes. */
+.day-fifteen-article > p:is(:nth-of-type(7), :nth-of-type(17), :nth-of-type(31), :nth-of-type(37), :nth-of-type(53), :nth-of-type(84), :nth-of-type(119), :nth-of-type(129), :nth-of-type(147), :nth-of-type(193)) { margin-top: 3rem; }
 /* shortcut: Day 16 section gaps follow paragraph order, use structured sections if the copy changes. */
 .day-sixteen-article > p:is(:nth-of-type(14), :nth-of-type(27), :nth-of-type(39), :nth-of-type(56), :nth-of-type(62), :nth-of-type(75), :nth-of-type(104), :nth-of-type(119), :nth-of-type(135), :nth-of-type(150), :nth-of-type(168), :nth-of-type(191), :nth-of-type(215)) { margin-top: 3rem; }
 .journal-article p.journal-prayer-line { line-height: 1.65; margin-bottom: .4rem; }

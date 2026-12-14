@@ -1347,7 +1347,6 @@ export const reflectionHeadings11To15: Record<number, string[]> = {
   ],
   "15": [
     "A Woman Who Never Stopped Believing",
-    "In the fullness of time.",
     "When You Think Your Day Has Come and Gone",
     "Today's Prayer",
     "Before You Go"
