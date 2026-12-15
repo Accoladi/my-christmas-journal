@@ -469,8 +469,8 @@ export const journalDays: JournalDay[] = [
     "scripture": "Galatians 4:4–5",
     "song": "In the Fullness of Time",
     "songAudio": "In the Fullness of Time-2.mp3",
-    "hero": "/images/journal/day-1/hero.jpeg",
-    "portrait": "/images/journal/day-1/hero.jpeg",
+    "hero": "hero.png",
+    "portrait": "hero.png",
     "titleRibbon": "title-ribbon.png",
     "lyrics": dayLyrics11To15[15],
     "published": true
