@@ -782,6 +782,7 @@ a:focus-visible,
 .journal-hero-rule::before, .journal-hero-rule::after { background: #f6d169; content: ""; height: 1px; width: 8.5rem; }
 .day-ribbon { aspect-ratio: 3 / 1; margin: -2rem auto 0; position: relative; width: min(clamp(24rem, 45vw, 42rem), 88vw); z-index: 2; }
 .day-ribbon img { display: block; height: 100%; left: 0; max-width: 100%; object-fit: contain; position: absolute; top: 0; transform: none; width: 100%; }
+.day-ribbon--trimmed img { clip-path: inset(1% 0 4% 0 round 8% / 27%); }
 .future-ribbon { background: linear-gradient(135deg, #7d1017, #4d050c); border: 2px solid #e8c75a; border-radius: .7rem; box-shadow: 0 3px 6px rgb(50 15 5 / 30%); color: #fff5d8; font-family: Georgia, serif; font-size: 1.25rem; left: 50%; padding: .5rem 2.5rem; position: absolute; text-align: center; top: -1rem; transform: translateX(-50%); white-space: nowrap; }
 .future-ribbon span { display: block; font-family: var(--font-body); font-size: .68rem; letter-spacing: .12em; margin-top: .15rem; text-transform: uppercase; }
 .journal-title { padding: 6.5rem 1rem .4rem; text-align: center; }
