@@ -470,7 +470,7 @@ export const journalDays: JournalDay[] = [
     "song": "In the Fullness of Time",
     "songAudio": "In the Fullness of Time-2.mp3",
     "hero": "hero.png",
-    "portrait": "hero.png",
+    "portrait": "song-cover.png",
     "titleRibbon": "title-ribbon.png",
     "lyrics": dayLyrics11To15[15],
     "published": true
