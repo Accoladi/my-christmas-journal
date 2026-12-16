@@ -23,10 +23,10 @@ const heroExtensions: Record<number, string> = {
   13: "png",
   14: "png",
   15: "png",
+  16: "jpg",
 };
 
 function getCardImage(day: number) {
-  if (day === 16) return sitePath("/images/journal/day-1/hero.jpeg");
   return sitePath(`/images/journal/days/${day}/hero.${heroExtensions[day]}`);
 }
 

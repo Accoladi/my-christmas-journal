@@ -774,6 +774,7 @@ a:focus-visible,
 .journal-icon { fill: none; height: 1.45rem; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; width: 1.45rem; }
 .journal-hero { height: clamp(22rem, 39vw, 34rem); overflow: hidden; position: relative; }
 .journal-hero img { object-fit: cover; object-position: center 12%; }
+.journal-hero.journal-hero--day16 { aspect-ratio: 1650 / 931; height: auto; }
 .journal-hero-shade { background: linear-gradient(90deg, rgb(18 7 4 / 20%), transparent 55%), linear-gradient(0deg, rgb(12 3 2 / 28%), transparent 40%); inset: 0; position: absolute; }
 .journal-hero-copy { color: #fff6dc; position: absolute; right: clamp(2rem, 9vw, 9rem); text-align: center; text-shadow: 1px 2px 2px #3a160d; top: 17%; }
 .journal-hero-copy h1 { font-family: Georgia, serif; font-size: clamp(2.1rem, 4.1vw, 3.5rem); font-style: italic; font-weight: 400; margin: 0; }
@@ -782,6 +783,7 @@ a:focus-visible,
 .journal-hero-rule::before, .journal-hero-rule::after { background: #f6d169; content: ""; height: 1px; width: 8.5rem; }
 .day-ribbon { aspect-ratio: 3 / 1; margin: -2rem auto 0; position: relative; width: min(clamp(24rem, 45vw, 42rem), 88vw); z-index: 2; }
 .day-ribbon img { display: block; height: 100%; left: 0; max-width: 100%; object-fit: contain; position: absolute; top: 0; transform: none; width: 100%; }
+.journal-hero--day16 + .day-ribbon { margin-top: -1rem; }
 .day-ribbon--trimmed img { clip-path: inset(1% 0 4% 0 round 8% / 27%); }
 .future-ribbon { background: linear-gradient(135deg, #7d1017, #4d050c); border: 2px solid #e8c75a; border-radius: .7rem; box-shadow: 0 3px 6px rgb(50 15 5 / 30%); color: #fff5d8; font-family: Georgia, serif; font-size: 1.25rem; left: 50%; padding: .5rem 2.5rem; position: absolute; text-align: center; top: -1rem; transform: translateX(-50%); white-space: nowrap; }
 .future-ribbon span { display: block; font-family: var(--font-body); font-size: .68rem; letter-spacing: .12em; margin-top: .15rem; text-transform: uppercase; }
@@ -954,7 +956,7 @@ a:focus-visible,
   .song-dialog-lyrics p { font-size: 1rem; line-height: 1.55; }
   .lyrics-modal .song-dialog-close { height: 2.75rem; right: .9rem; top: .9rem; width: 2.75rem; }
 }
-@media (max-width: 560px) { .song-dialog-art--day15 { flex-basis: min(40vh, 18rem); } }
+@media (max-width: 560px) { .song-dialog-art--day15, .song-dialog-art--day16 { flex-basis: min(40vh, 18rem); } }
 
 /* Story page */
 .story-page {

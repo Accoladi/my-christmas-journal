@@ -481,8 +481,8 @@ export const journalDays: JournalDay[] = [
     "scripture": "John 1:14",
     "song": "He Came All the Way to Me",
     "songAudio": "He Came All the Way to Me.mp3",
-    "hero": "/images/journal/day-1/hero.jpeg",
-    "portrait": "/images/journal/day-1/hero.jpeg",
+    "hero": "hero.jpg",
+    "portrait": "song-cover.png",
     "titleRibbon": "/images/journal/future/day-16-title.png",
     "lyrics": dayLyrics16,
     "published": true
