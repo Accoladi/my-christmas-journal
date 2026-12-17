@@ -795,6 +795,7 @@ a:focus-visible,
 .journal-layout { border-bottom: 1px solid #d7bd96; display: block; margin: 0 auto; max-width: 900px; padding: 1rem clamp(1.25rem, 5vw, 3.25rem) 3rem; }
 .journal-article { border: 0 !important; box-shadow: none; min-width: 0; padding: 0 !important; }
 .journal-article p { font-family: Georgia, serif; font-size: 1.12rem; line-height: 1.8; margin: 0 0 1.25rem; }
+.journal-article p.journal-section-break { margin-top: 3rem; }
 .journal-article > p:first-child { margin-top: 2rem; }
 /* shortcut: Day 10 styling follows its paragraph order; move it to structured data if that order changes. */
 .day-ten-article > p:first-child { font-weight: 700; }
@@ -911,6 +912,7 @@ a:focus-visible,
 .lyrics-modal.song-dialog { background: linear-gradient(145deg, #681018, #3c090d); border: 5px double #e4ad46; border-radius: 2rem; box-shadow: 0 18px 70px rgb(0 0 0 / 55%), inset 0 0 0 2px #f9d27b; display: grid; gap: .6rem; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); height: min(88vh, 58rem); max-height: min(88vh, 58rem); max-width: 88rem; overflow: visible; padding: .65rem; width: min(96vw, 88rem); }
 .song-dialog-art { background: #251711; border: 2px solid #cf9135; border-radius: 1.45rem; min-height: 0; overflow: hidden; position: relative; }
 .song-dialog-art > img { object-fit: cover; object-position: center; }
+.song-dialog-art-placeholder { color: #f8d888; font-family: Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.5rem); font-style: italic; left: 10%; position: absolute; right: 10%; text-align: center; text-shadow: 1px 2px 3px #000; top: 30%; }
 @media (min-width: 901px) { .song-dialog-art-contained { align-self: center; aspect-ratio: 3 / 4; box-sizing: border-box; height: min(88vh, calc((min(96vw, 88rem) - 2.6rem) * .6667)); max-height: 100%; width: 100%; } }
 .song-dialog-cover-copy { align-items: center; background: linear-gradient(180deg, rgb(34 15 10 / 82%), rgb(34 15 10 / 34%) 78%, transparent); color: #fff4d9; display: flex; flex-direction: column; justify-content: flex-start; left: 0; padding: 1.4rem 3.5rem 1.5rem 1.25rem; position: absolute; right: 0; text-align: center; text-shadow: 0 2px 8px rgb(0 0 0 / 80%); top: 0; }
 .song-dialog-cover-copy span { color: #f4d273; font: 600 .76rem Georgia, serif; letter-spacing: .14em; text-transform: uppercase; }
@@ -956,7 +958,7 @@ a:focus-visible,
   .song-dialog-lyrics p { font-size: 1rem; line-height: 1.55; }
   .lyrics-modal .song-dialog-close { height: 2.75rem; right: .9rem; top: .9rem; width: 2.75rem; }
 }
-@media (max-width: 560px) { .song-dialog-art--day15, .song-dialog-art--day16 { flex-basis: min(40vh, 18rem); } }
+@media (max-width: 560px) { .song-dialog-art--day15, .song-dialog-art--day16, .song-dialog-art--day17, .song-dialog-art--day18, .song-dialog-art--day19, .song-dialog-art--day20 { flex-basis: min(40vh, 18rem); } }
 
 /* Story page */
 .story-page {

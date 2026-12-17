@@ -9,6 +9,14 @@ test("journal days release at midnight in Eastern time", () => {
   assert.equal(hasJournalDayReleased(3, new Date("2026-12-03T05:00:00.000Z"), false), true);
 });
 
+test("December 17–20 each unlock on their own date", () => {
+  for (const day of [17, 18, 19, 20]) {
+    const entry = { day, published: true };
+    assert.equal(isJournalEntryAvailable(entry, new Date(`2026-12-${day}T04:59:59.000Z`), false), false);
+    assert.equal(isJournalEntryAvailable(entry, new Date(`2026-12-${day}T05:00:00.000Z`), false), true);
+  }
+});
+
 test("development bypasses dates but still requires the entry to be published", () => {
   const beforeRelease = new Date("2026-11-20T12:00:00.000Z");
   assert.equal(hasJournalDayReleased(20, beforeRelease, true), true);

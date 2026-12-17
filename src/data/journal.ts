@@ -1,5 +1,9 @@
 import { dayLyrics11To15 } from "./journal-content-11-15";
 import { dayLyrics16 } from "./journal-content-16";
+import { dayLyrics17 } from "./journal-content-17";
+import { dayLyrics18 } from "./journal-content-18";
+import { dayLyrics19 } from "./journal-content-19";
+import { dayLyrics20 } from "./journal-content-20";
 
 export type JournalDay = { day: number; title: string; scripture: string; song: string; songAudio?: string; hero?: string; portrait?: string; songBanner?: string; titleRibbon?: string; lyrics: string[]; published: boolean; };
 
@@ -491,33 +495,49 @@ export const journalDays: JournalDay[] = [
     "day": 17,
     "title": "I’ve Tried Everything to Fill This Emptiness",
     "scripture": "John 4:13–14",
-    "song": "",
-    "lyrics": [],
-    "published": false
+    "song": "The Things That Couldn't Save Me",
+    "songAudio": "The Things That Couldn't Save Me.mp3",
+    "hero": "hero.jpeg",
+    "portrait": "song-cover.png",
+    "titleRibbon": "title-ribbon.png",
+    "lyrics": dayLyrics17,
+    "published": true
   },
   {
     "day": 18,
     "title": "Does Jesus Still Look for People Like Me?",
     "scripture": "Luke 19:1–10",
-    "song": "",
-    "lyrics": [],
-    "published": false
+    "song": "You Came Looking for Me",
+    "songAudio": "You Came Looking for Me.mp3",
+    "hero": "hero.jpeg",
+    "portrait": "song-cover.png",
+    "titleRibbon": "title-ribbon.png",
+    "lyrics": dayLyrics18,
+    "published": true
   },
   {
     "day": 19,
     "title": "Can Light Really Find Its Way Into My Darkness?",
     "scripture": "John 8:12",
-    "song": "",
-    "lyrics": [],
-    "published": false
+    "song": "When Heaven Said Goodbye",
+    "songAudio": "When Heaven Said Goodbye.mp3",
+    "hero": "hero.jpeg",
+    "portrait": "song-cover.png",
+    "titleRibbon": "title-ribbon.png",
+    "lyrics": dayLyrics19,
+    "published": true
   },
   {
     "day": 20,
     "title": "I Don’t Know If I Can Ever Forgive Myself",
     "scripture": "Romans 8:1",
-    "song": "",
-    "lyrics": [],
-    "published": false
+    "song": "Everyone But Me",
+    "songAudio": "EVERYONE BUT ME.mp3",
+    "hero": "hero.jpeg",
+    "portrait": "song-cover.png",
+    "titleRibbon": "title-ribbon.png",
+    "lyrics": dayLyrics20,
+    "published": true
   },
   {
     "day": 21,

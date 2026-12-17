@@ -24,6 +24,10 @@ const heroExtensions: Record<number, string> = {
   14: "png",
   15: "png",
   16: "jpg",
+  17: "jpeg",
+  18: "jpeg",
+  19: "jpeg",
+  20: "jpeg",
 };
 
 function getCardImage(day: number) {
